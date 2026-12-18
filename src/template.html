@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1416">
+<title>Journey</title>
+<style>
+<!--CSS-->
+</style>
+</head>
+<body data-mode="boot">
+<canvas id="world" tabindex="0" aria-label="The game world. Walk with the arrow keys or WASD, or tap the ground."></canvas>
+<div id="vignette" aria-hidden="true"></div>
+
+<div id="ui">
+  <header id="hud" hidden>
+    <div id="place"><span id="place-glyph" aria-hidden="true"></span><span id="place-name"></span></div>
+    <nav aria-label="Game">
+      <button type="button" class="hud-btn" id="btn-journal">Journal <kbd aria-hidden="true">J</kbd></button>
+      <button type="button" class="hud-btn" id="btn-menu">Menu <kbd aria-hidden="true">Esc</kbd></button>
+    </nav>
+  </header>
+
+  <div id="objective" class="panel" hidden>
+    <span class="compass" aria-hidden="true">&#9670;</span>
+    <div class="goal"><small id="obj-verb">Walk to</small><strong id="obj-label"></strong></div>
+    <button type="button" class="btn primary small" id="btn-go">Go there <kbd aria-hidden="true">G</kbd></button>
+    <button type="button" class="btn small" id="btn-skip" hidden>Skip the road</button>
+  </div>
+
+  <div id="banner" aria-hidden="true"></div>
+
+  <main id="title" aria-labelledby="title-name" hidden>
+    <div class="title-wrap">
+      <h1 id="title-name" class="sr"></h1>
+      <canvas id="title-art" aria-hidden="true"></canvas>
+      <div id="title-menu" class="menu-list"></div>
+      <p id="title-foot"></p>
+    </div>
+  </main>
+
+  <section id="dialogue" class="panel" role="group" aria-label="Conversation" hidden>
+    <div class="portrait-frame" aria-hidden="true"><canvas id="portrait" width="128" height="128"></canvas></div>
+    <div class="talk">
+      <h2 id="speaker"></h2>
+      <p class="line" aria-hidden="true"><span id="line-shown"></span><span id="line-rest"></span></p>
+      <ol id="choices"></ol>
+      <p id="field-note" class="lesson" hidden></p>
+      <div class="talk-foot"><span id="line-count" aria-hidden="true"></span><button type="button" class="next" id="btn-next">Continue</button></div>
+    </div>
+  </section>
+
+  <section id="lab" class="sheet" role="dialog" hidden></section>
+  <section id="ending" class="sheet" role="dialog" aria-labelledby="end-title" hidden></section>
+  <div id="overlay" class="sheet" role="dialog" aria-modal="true" hidden></div>
+</div>
+
+<div id="fade" aria-hidden="true"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<p id="fatal" role="alert" hidden></p>
+<noscript><p id="noscript">This game needs JavaScript. Turn it on and reload the page.</p></noscript>
+<!--JS-->
+</body>
+</html>
