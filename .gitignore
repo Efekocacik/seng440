@@ -1,0 +1,5 @@
+.DS_Store
+*.zip
+Journey-record*.json
+pilot/
+node_modules/

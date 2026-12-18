@@ -1,0 +1,83 @@
+{
+  "reviews": {
+    "bridge": {
+      "goal": "",
+      "practice": "",
+      "page": "",
+      "why": "",
+      "misconception": "",
+      "evidence": ""
+    },
+    "remedy": {
+      "goal": "",
+      "practice": "",
+      "page": "",
+      "why": "",
+      "misconception": "",
+      "evidence": ""
+    },
+    "gate": {
+      "goal": "",
+      "practice": "",
+      "page": "",
+      "why": "",
+      "misconception": "",
+      "evidence": ""
+    },
+    "bridgePlan": {
+      "goal": "",
+      "practice": "",
+      "page": "",
+      "why": "",
+      "misconception": "",
+      "evidence": ""
+    },
+    "remedyPlan": {
+      "goal": "",
+      "practice": "",
+      "page": "",
+      "why": "",
+      "misconception": "",
+      "evidence": ""
+    },
+    "gatePlan": {
+      "goal": "",
+      "practice": "",
+      "page": "",
+      "why": "",
+      "misconception": "",
+      "evidence": ""
+    }
+  },
+  "keys": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "questionTasks": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "case": "",
+  "contributions": [
+    "",
+    ""
+  ],
+  "pilot": {
+    "count": "",
+    "results": "",
+    "observations": "",
+    "changes": ""
+  }
+}

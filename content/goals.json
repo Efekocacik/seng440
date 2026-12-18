@@ -1,0 +1,23 @@
+{
+  "2.1 G1": "Test Policy and Strategy \u00b7 Establish a Test Policy (28)",
+  "2.1 G2": "Test Policy and Strategy \u00b7 Establish a Test Strategy (30)",
+  "2.1 G3": "Test Policy and Strategy \u00b7 Establish Test Performance Indicators (31)",
+  "2.2 G1": "Test Planning \u00b7 Perform a Product Risk Assessment (34)",
+  "2.2 G2": "Test Planning \u00b7 Establish a Test Approach (35)",
+  "2.2 G3": "Test Planning \u00b7 Establish Test Estimates (38)",
+  "2.2 G4": "Test Planning \u00b7 Develop a Test Plan (40)",
+  "2.2 G5": "Test Planning \u00b7 Obtain Commitment to the Test Plan (42)",
+  "2.3 G1": "Test Monitoring and Control \u00b7 Monitor Test Progress (45)",
+  "2.3 G2": "Test Monitoring and Control \u00b7 Monitor Product Quality (47)",
+  "2.3 G3": "Test Monitoring and Control \u00b7 Manage Corrective Actions to Closure (50)",
+  "2.4 G1": "Test Design and Execution \u00b7 Perform Test Analysis and Design (53)",
+  "2.4 G2": "Test Design and Execution \u00b7 Perform Test Implementation (55)",
+  "2.4 G3": "Test Design and Execution \u00b7 Perform Test Execution (57)",
+  "2.4 G4": "Test Design and Execution \u00b7 Manage Test Incidents to Closure (58)",
+  "2.5 G1": "Test Environment \u00b7 Develop Test Environment Requirements (61)",
+  "2.5 G2": "Test Environment \u00b7 Perform Test Environment Implementation (62)",
+  "2.5 G3": "Test Environment \u00b7 Manage and Control Test Environments (64)",
+  "2.6 G1": "Implementation and Habit \u00b7 Establish Governance (67)",
+  "2.6 G2": "Implementation and Habit \u00b7 Implement Infrastructure (68)",
+  "2.6 G3": "Implementation and Habit \u00b7 Manage Configurations (70)"
+}

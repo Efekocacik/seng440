@@ -1,0 +1,382 @@
+{
+  "2.1": {
+    "unit": "K1",
+    "page": 27,
+    "goals": {
+      "2.1 G1": {
+        "P1.1": [
+          "Define test goals",
+          28
+        ],
+        "P1.2": [
+          "Define test policy",
+          29
+        ],
+        "P1.3": [
+          "Distribute the test policy to stakeholders",
+          29
+        ]
+      },
+      "2.1 G2": {
+        "P2.1": [
+          "Define test strategy",
+          30
+        ],
+        "P2.2": [
+          "Distribute the test strategy to the stakeholder",
+          31
+        ]
+      },
+      "2.1 G3": {
+        "P3.1": [
+          "Define test performance indicators",
+          31
+        ],
+        "P3.2": [
+          "Deploy test performance indicators",
+          32
+        ]
+      }
+    },
+    "purpose": "The purpose of the Test Policy and Strategy process area is to develop and establish a test policy, and an organization-wide or program-wide test strategy in which the test activities, e.g., test types and test levels, are defined. To measure test performance, the value of test activities and expose areas for improvement, test performance indicators are introduced."
+  },
+  "2.2": {
+    "unit": "K2",
+    "page": 33,
+    "goals": {
+      "2.2 G1": {
+        "P1.1": [
+          "Identify product risks",
+          34
+        ],
+        "P1.2": [
+          "Analyze product risks",
+          35
+        ]
+      },
+      "2.2 G2": {
+        "P2.1": [
+          "Identify items and features to be tested",
+          35
+        ],
+        "P2.2": [
+          "Define the test approach",
+          35
+        ],
+        "P2.3": [
+          "Define entry criteria",
+          37
+        ],
+        "P2.4": [
+          "Define exit criteria",
+          37
+        ]
+      },
+      "2.2 G3": {
+        "P3.1": [
+          "Identify test work products to be developed and test tasks to be performed",
+          38
+        ],
+        "P3.2": [
+          "Determine estimates for test effort and cost",
+          39
+        ]
+      },
+      "2.2 G4": {
+        "P4.1": [
+          "Establish the test schedule",
+          40
+        ],
+        "P4.2": [
+          "Plan for test staffing",
+          40
+        ],
+        "P4.3": [
+          "Plan stakeholder involvement",
+          40
+        ],
+        "P4.4": [
+          "Identify test project risks",
+          41
+        ],
+        "P4.5": [
+          "Establish the test plan",
+          41
+        ]
+      },
+      "2.2 G5": {
+        "P5.1": [
+          "Review test plan and obtain commitments",
+          42
+        ],
+        "P5.2": [
+          "Reconcile work and resource levels",
+          42
+        ]
+      }
+    },
+    "purpose": "The purpose of Test Planning is to define a test approach based on the identified risks and the defined test strategy, and to establish and maintain well-founded plans for performing and managing the testing activities."
+  },
+  "2.3": {
+    "unit": "K2",
+    "page": 44,
+    "goals": {
+      "2.3 G1": {
+        "P1.1": [
+          "Monitor test planning parameters",
+          45
+        ],
+        "P1.2": [
+          "Monitor test environment resources provided and used",
+          45
+        ],
+        "P1.3": [
+          "Monitor test project risks",
+          46
+        ],
+        "P1.4": [
+          "Report and discuss test progress",
+          46
+        ],
+        "P1.5": [
+          "Conduct test progress milestone reviews",
+          47
+        ]
+      },
+      "2.3 G2": {
+        "P2.1": [
+          "Check against entry criteria",
+          47
+        ],
+        "P2.2": [
+          "Monitor defects",
+          48
+        ],
+        "P2.3": [
+          "Monitor product risks",
+          48
+        ],
+        "P2.4": [
+          "Monitor exit criteria",
+          48
+        ],
+        "P2.5": [
+          "Report and discuss product quality",
+          49
+        ],
+        "P2.6": [
+          "Conduct product quality milestone reviews",
+          49
+        ]
+      },
+      "2.3 G3": {
+        "P3.1": [
+          "Analyze issues",
+          50
+        ],
+        "P3.2": [
+          "Take corrective action",
+          50
+        ],
+        "P3.3": [
+          "Manage corrective action",
+          51
+        ]
+      }
+    },
+    "purpose": "The purpose of Test Monitoring and Control is to provide an understanding of test progress and product quality so that appropriate corrective actions can be taken when test progress or product quality deviate significantly from plan or expectations."
+  },
+  "2.4": {
+    "unit": "K3",
+    "page": 52,
+    "goals": {
+      "2.4 G1": {
+        "P1.1": [
+          "Study and analyze the test basis",
+          53
+        ],
+        "P1.2": [
+          "Identify and prioritize test conditions",
+          53
+        ],
+        "P1.3": [
+          "Identify and prioritize test cases",
+          54
+        ],
+        "P1.4": [
+          "Identify specific test data",
+          54
+        ],
+        "P1.5": [
+          "Maintain horizontal traceability with requirements",
+          55
+        ]
+      },
+      "2.4 G2": {
+        "P2.1": [
+          "Implement test cases",
+          55
+        ],
+        "P2.2": [
+          "Create specific test data",
+          55
+        ],
+        "P2.3": [
+          "Specify smoke test",
+          56
+        ],
+        "P2.4": [
+          "Develop test execution schedule",
+          56
+        ]
+      },
+      "2.4 G3": {
+        "P3.1": [
+          "Perform smoke test",
+          57
+        ],
+        "P3.2": [
+          "Execute test cases",
+          57
+        ],
+        "P3.3": [
+          "Report test incidents",
+          57
+        ],
+        "P3.4": [
+          "Establish test log",
+          58
+        ]
+      },
+      "2.4 G4": {
+        "P4.1": [
+          "Decide on disposition of incidents",
+          58
+        ],
+        "P4.2": [
+          "Perform appropriate actions to close test incidents",
+          59
+        ],
+        "P4.3": [
+          "Monitor and communicate the status of test incidents",
+          59
+        ]
+      }
+    },
+    "purpose": "The purpose of Test Design and Execution is to improve test capability during test design and execution by identifying test conditions as a basis for developing test procedures, test charters and automated test scripts, performing a structured test execution process and managing test incidents to closure."
+  },
+  "2.5": {
+    "unit": "K3",
+    "page": 60,
+    "goals": {
+      "2.5 G1": {
+        "P1.1": [
+          "Elicit test environment and generic test data needs",
+          61
+        ],
+        "P1.2": [
+          "Develop test environment and generic test data requirements",
+          61
+        ],
+        "P1.3": [
+          "Analyze test environment and generic test data requirements",
+          62
+        ]
+      },
+      "2.5 G2": {
+        "P2.1": [
+          "Implement the test environment",
+          62
+        ],
+        "P2.2": [
+          "Create generic test data",
+          63
+        ],
+        "P2.3": [
+          "Specify test environment smoke test",
+          63
+        ],
+        "P2.4": [
+          "Perform test environment smoke test",
+          63
+        ]
+      },
+      "2.5 G3": {
+        "P3.1": [
+          "Perform test environment management",
+          64
+        ],
+        "P3.2": [
+          "Perform generic test data management",
+          64
+        ],
+        "P3.3": [
+          "Coordinate the availability and usage of the test environments",
+          65
+        ],
+        "P3.4": [
+          "Report and manage test environment incidents",
+          65
+        ]
+      }
+    },
+    "purpose": "The purpose of Test Environment is to establish and maintain an adequate environment, including test data, in which it is possible to execute the tests in a manageable and repeatable way."
+  },
+  "2.6": {
+    "unit": "K1",
+    "page": 66,
+    "goals": {
+      "2.6 G1": {
+        "P1.1": [
+          "Define organizational test directives",
+          67
+        ],
+        "P1.2": [
+          "Identify information needs and use collected information",
+          67
+        ],
+        "P1.3": [
+          "Assign authority for test process improvement",
+          68
+        ],
+        "P1.4": [
+          "Provide resources for test process improvement",
+          68
+        ]
+      },
+      "2.6 G2": {
+        "P2.1": [
+          "Develop and maintain test processes",
+          68
+        ],
+        "P2.2": [
+          "Train people",
+          69
+        ],
+        "P2.3": [
+          "Provide resources to perform the test processes",
+          69
+        ],
+        "P2.4": [
+          "Monitor implementation",
+          69
+        ]
+      },
+      "2.6 G3": {
+        "P3.1": [
+          "Develop a configuration and change management system",
+          70
+        ],
+        "P3.2": [
+          "Identify test items to be placed under configuration management",
+          70
+        ],
+        "P3.3": [
+          "Develop and use versions of test items under configuration management",
+          71
+        ]
+      }
+    },
+    "purpose": "The purpose of Implementation and Habit is to establish and maintain an organizational environment in which performing the test processes and test process improvement are supported and can successfully be institutionalized at project, team or organizational unit level."
+  }
+}
