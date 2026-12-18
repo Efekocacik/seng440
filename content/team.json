@@ -17,12 +17,12 @@
       "evidence": ""
     },
     "gate": {
-      "goal": "",
-      "practice": "",
+      "goal": "2.6 G3",
+      "practice": "P3.3",
       "page": "",
-      "why": "",
-      "misconception": "",
-      "evidence": ""
+      "why": "A test result holds only for the version that was tested. The wheel may have been sound when it was cast, but a tooth was changed later and the change was never recorded. If configuration management does not track which version was tested and what changed afterwards, an old \"passed\" is wrongly carried over to the new part. The seal must rest on evidence from the version it is pressed on.",
+      "misconception": "\"A part that passed once always passes; the old approval still covers its new state.\" Not so: after a change the part is a new version. Approval goes to a part whose version and changes are recorded, and it is retested when needed.",
+      "evidence": "At 40 stones the gate fell (trial 3). The bright tooth slipped in the middle of the chain. Someone filed that tooth so the gate would pass a quick count at twenty and at sixty."
     },
     "bridgePlan": {
       "goal": "",
@@ -41,12 +41,12 @@
       "evidence": ""
     },
     "gatePlan": {
-      "goal": "",
-      "practice": "",
+      "goal": "2.1 G2",
+      "practice": "P2.1",
       "page": "",
-      "why": "",
-      "misconception": "",
-      "evidence": ""
+      "why": "A test strategy decides in advance which test design techniques are used, and for which risks. For a range rule such as 20 to 60, the strategy should ask for more than the two ends: split the range into partitions and pick values from inside it too. The place that was changed (the recut tooth) is a higher risk, and the strategy points test effort there.",
+      "misconception": "\"If both ends of the range (20 and 60) pass, every value in between passes too.\" Not so: boundary values only test the edges, and a fault can sit inside the range. Choose values with the technique the strategy names (partitioning plus boundaries), not at random.",
+      "evidence": "Brann says he cast the wheel himself, but Orsu later had a single tooth recut. So somewhere inside the range there is a part that was changed."
     }
   },
   "keys": [
@@ -54,22 +54,22 @@
     "",
     "",
     "",
-    "",
-    "",
-    "",
-    ""
+    "First I split the rule into valid and invalid partitions (below 20, 20 to 60, above 60). I pick values on both sides of each boundary (15/20, 60/65). I also add at least one value from inside the range, especially where something was changed or looks risky. The ends alone are not enough.",
+    "I ask under which conditions the product will really be used (rain, wet ropes, full load) and write them down as environment requirements. Then I compare the trial environment with that list. If a real-use condition is missing from the trial, the result says nothing about that condition.",
+    "I ask for the record of the trial that showed the fault (input, expected, observed) and for the same trial rerun after the fix, passing. I also ask for a retest showing the fix did not break the nearby boundaries (for example 5 and 6 drops). Without that evidence the fault stays open.",
+    "I check whether every release and every change is recorded. In the new release I check that the same test is still applied and that its results are stored against the version. If the improvement was made once and then forgotten (like the tooth on the gate), it did not last."
   ],
   "questionTasks": [
     "",
     "",
     "",
     "",
-    "",
-    "",
-    "",
-    ""
+    "gatePlan",
+    "bridgePlan",
+    "remedy",
+    "gate"
   ],
-  "case": "",
+  "case": "You wake at the edge of a pond with no memory. On your finger is a ring that is not yours. When the villagers see it, they take you for the king's Measurer: until the Measurer calls a thing sound, nobody crosses the bridge, nobody takes the remedy, and the gate stays shut. Orsu the merchant wants the ring pressed on the bridge and the gate before the salt caravan arrives at the new moon, and he offers you a bribe. For each object you are given its promise (its rule): the bridge holds up to 300 kilos, the remedy is safe at 2 to 6 drops, the gate holds between 20 and 60 stones. You write down what you expect before each trial, then you run it. Whether you catch the faults decides who you are and how the story ends.",
   "contributions": [
     "",
     ""
