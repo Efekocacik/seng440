@@ -3,8 +3,8 @@ var Game = (function () {
   'use strict';
   var el = TestLab.el;
   var $ = function (id) { return document.getElementById(id); };
-  var SAVE_KEY = 'co10g19.journey.v1';
-  var META_KEY = 'co10g19.journey.meta.v1';
+  var SAVE_KEY = 'co10g19.release1.v1';
+  var META_KEY = 'co10g19.release1.meta.v1';
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function reducedMotion() { return !!(mq && mq.matches); }
 
@@ -383,7 +383,7 @@ var Game = (function () {
         stat(foundEndings() + ' / ' + endingNodes().length, 'endings found')),
       el('div', { cls: 'row' },
         el('button', {type:'button', cls:'btn primary',text:'After the journey',onclick:function(){
-          Study.check(study(),'post',persist,function(){ Study.report(study()); });
+          Study.check(study(),'post',persist,function(){ Study.report(study(),persist); });
         }}), again,
         el('button', { type: 'button', cls: 'btn', text: 'Begin again', onclick: beginNew }),
         el('button', { type: 'button', cls: 'btn', text: 'Title screen', onclick: showTitle }))));
@@ -441,7 +441,7 @@ var Game = (function () {
       el('h2', { text: 'Resting by the road' }),
       resume,
       el('button', { type: 'button', cls: 'btn', text: 'Journey journal', onclick: function () { openOverlay('journal'); } }),
-      el('button', {type:'button',cls:'btn',text:'Learning record',onclick:function(){Study.report(study());}}),
+      el('button', {type:'button',cls:'btn',text:'Learning record',onclick:function(){Study.report(study(),persist);}}),
       el('button',{type:'button',cls:'btn',text:'K1–K3 field guide',onclick:Study.library}),
       speed,
       el('button', { type: 'button', cls: 'btn', text: 'How to play', onclick: function () { openOverlay('help'); } }),
@@ -615,7 +615,7 @@ var Game = (function () {
     button('K1–K3 field guide',Study.library);
     button('How to play', function () { openOverlay('help'); });
     var found = foundEndings();
-    $('title-foot').textContent = found ? 'Endings found: ' + found + ' of ' + endingNodes().length : 'A branching journey. Your choices and your trials decide who you were.';
+    $('title-foot').textContent = found ? 'Endings found: ' + found + ' of ' + endingNodes().length : 'TMMi Level 2  •  K1–K3  •  SENG 440  /  CO10 G19';
     setMode('title');
     layoutTitle();
     focus(first);

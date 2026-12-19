@@ -108,6 +108,7 @@ const coverage={K1:new Set(),K2:new Set(),K3:new Set()};
 for(const id of tasks){
   const ref=team.reviews[id];
   if(!ref) throw Error('Missing task: '+id);
+  if (!ref.prompt || ref.options?.length!==3 || !ref.options[ref.correct]) throw Error('Invalid decision for '+id);
   const area=model[ref.goal.slice(0,3)];
   if(ref.goal && !goals[ref.goal]) throw Error('Unknown goal for '+id);
   const practice=area?.goals[ref.goal]?.[ref.practice];
@@ -135,7 +136,7 @@ if(gaps.length){
   if(process.argv.includes('--final')) process.exit(2);
 }
 // Keep pilot information and names out of the player file.
-const publicData={reviews:team.reviews,keys:team.keys,case:team.case,questionTasks:team.questionTasks};
+const publicData={reviews:team.reviews,case:team.case};
 const safe = obj => JSON.stringify(obj).replace(/</g,'\\u003c');
 const js = '<script>var TEAM='+safe(publicData)+', MODEL='+safe(model)+', GOALS='+safe(goals)+'</script>\n' + SCRIPTS.map(inline).join('\n');
 const html = read('src/template.html')

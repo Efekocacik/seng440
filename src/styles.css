@@ -311,3 +311,15 @@ dialog.study summary { cursor: pointer; color: var(--teal); }
 dialog.study .record { font: 13px var(--mono); color: var(--muted); border-left: 2px solid var(--brass-dim); padding-left: 10px; }
 dialog.study > .btn { margin: 16px 10px 0 0; }
 dialog.study h2:focus { outline: none; }
+
+.study fieldset {min-width:0;margin:16px 0;padding:10px;border:1px solid var(--brass-dim);border-radius:6px}
+.study legend{color:var(--brass);padding:0 6px;font-weight:bold}
+.study fieldset label{margin:4px 0;font-weight:normal;padding:7px;background:#07191a;cursor:pointer}
+.study fieldset input{accent-color:var(--teal)}
+.study fieldset label:has(:checked){box-shadow:inset 3px 0 var(--teal)}
+
+.study.panel::before,.study.panel::after{content:none}
+.study p[role=status],.plan-note{color:var(--brass);line-height:1.4;margin:9px 0}
+dialog.study fieldset label{margin:3px 0}
+dialog.study .record{overflow-wrap:anywhere}
+@media(max-width:520px){dialog.study{padding:14px}dialog.study select,dialog.study textarea{font-size:16px}}

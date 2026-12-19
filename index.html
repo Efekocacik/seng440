@@ -321,6 +321,18 @@ dialog.study .record { font: 13px var(--mono); color: var(--muted); border-left:
 dialog.study > .btn { margin: 16px 10px 0 0; }
 dialog.study h2:focus { outline: none; }
 
+.study fieldset {min-width:0;margin:16px 0;padding:10px;border:1px solid var(--brass-dim);border-radius:6px}
+.study legend{color:var(--brass);padding:0 6px;font-weight:bold}
+.study fieldset label{margin:4px 0;font-weight:normal;padding:7px;background:#07191a;cursor:pointer}
+.study fieldset input{accent-color:var(--teal)}
+.study fieldset label:has(:checked){box-shadow:inset 3px 0 var(--teal)}
+
+.study.panel::before,.study.panel::after{content:none}
+.study p[role=status],.plan-note{color:var(--brass);line-height:1.4;margin:9px 0}
+dialog.study fieldset label{margin:3px 0}
+dialog.study .record{overflow-wrap:anywhere}
+@media(max-width:520px){dialog.study{padding:14px}dialog.study select,dialog.study textarea{font-size:16px}}
+
 </style>
 </head>
 <body data-mode="boot">
@@ -374,7 +386,7 @@ dialog.study h2:focus { outline: none; }
 <div id="live" class="sr" aria-live="polite"></div>
 <p id="fatal" role="alert" hidden></p>
 <noscript><p id="noscript">This game needs JavaScript. Turn it on and reload the page.</p></noscript>
-<script>var TEAM={"reviews":{"bridge":{"goal":"","practice":"","page":"","why":"","misconception":"","evidence":""},"remedy":{"goal":"","practice":"","page":"","why":"","misconception":"","evidence":""},"gate":{"goal":"2.6 G3","practice":"P3.3","page":"71","why":"A test result holds only for the version that was tested. The wheel may have been sound when it was cast, but a tooth was changed later and the change was never recorded. If configuration management does not track which version was tested and what changed afterwards, an old \"passed\" is wrongly carried over to the new part. The seal must rest on evidence from the version it is pressed on.","misconception":"\"A part that passed once always passes; the old approval still covers its new state.\" Not so: after a change the part is a new version. Approval goes to a part whose version and changes are recorded, and it is retested when needed.","evidence":"At 40 stones the gate fell (trial 3). The bright tooth slipped in the middle of the chain. Someone filed that tooth so the gate would pass a quick count at twenty and at sixty."},"bridgePlan":{"goal":"","practice":"","page":"","why":"","misconception":"","evidence":""},"remedyPlan":{"goal":"","practice":"","page":"","why":"","misconception":"","evidence":""},"gatePlan":{"goal":"2.1 G2","practice":"P2.1","page":"30","why":"A test strategy decides in advance which test design techniques are used, and for which risks. For a range rule such as 20 to 60, the strategy should ask for more than the two ends: split the range into partitions and pick values from inside it too. The place that was changed (the recut tooth) is a higher risk, and the strategy points test effort there.","misconception":"\"If both ends of the range (20 and 60) pass, every value in between passes too.\" Not so: boundary values only test the edges, and a fault can sit inside the range. Choose values with the technique the strategy names (partitioning plus boundaries), not at random.","evidence":"Brann says he cast the wheel himself, but Orsu later had a single tooth recut. So somewhere inside the range there is a part that was changed."}},"keys":["","","","","First I split the rule into valid and invalid partitions (below 20, 20 to 60, above 60). I pick values on both sides of each boundary (15/20, 60/65). I also add at least one value from inside the range, especially where something was changed or looks risky. The ends alone are not enough.","I ask under which conditions the product will really be used (rain, wet ropes, full load) and write them down as environment requirements. Then I compare the trial environment with that list. If a real-use condition is missing from the trial, the result says nothing about that condition.","I ask for the record of the trial that showed the fault (input, expected, observed) and for the same trial rerun after the fix, passing. I also ask for a retest showing the fix did not break the nearby boundaries (for example 5 and 6 drops). Without that evidence the fault stays open.","I check whether every release and every change is recorded. In the new release I check that the same test is still applied and that its results are stored against the version. If the improvement was made once and then forgotten (like the tooth on the gate), it did not last."],"case":"You wake at the edge of a pond with no memory. On your finger is a ring that is not yours. When the villagers see it, they take you for the king's Measurer: until the Measurer calls a thing sound, nobody crosses the bridge, nobody takes the remedy, and the gate stays shut. Orsu the merchant wants the ring pressed on the bridge and the gate before the salt caravan arrives at the new moon, and he offers you a bribe. For each object you are given its promise (its rule): the bridge holds up to 300 kilos, the remedy is safe at 2 to 6 drops, the gate holds between 20 and 60 stones. You write down what you expect before each trial, then you run it. Whether you catch the faults decides who you are and how the story ends.","questionTasks":["","","","","gatePlan","bridgePlan","remedy","gate"]}, MODEL={"2.1":{"unit":"K1","page":27,"goals":{"2.1 G1":{"P1.1":["Define test goals",28],"P1.2":["Define test policy",29],"P1.3":["Distribute the test policy to stakeholders",29]},"2.1 G2":{"P2.1":["Define test strategy",30],"P2.2":["Distribute the test strategy to the stakeholder",31]},"2.1 G3":{"P3.1":["Define test performance indicators",31],"P3.2":["Deploy test performance indicators",32]}},"purpose":"The purpose of the Test Policy and Strategy process area is to develop and establish a test policy, and an organization-wide or program-wide test strategy in which the test activities, e.g., test types and test levels, are defined. To measure test performance, the value of test activities and expose areas for improvement, test performance indicators are introduced."},"2.2":{"unit":"K2","page":33,"goals":{"2.2 G1":{"P1.1":["Identify product risks",34],"P1.2":["Analyze product risks",35]},"2.2 G2":{"P2.1":["Identify items and features to be tested",35],"P2.2":["Define the test approach",35],"P2.3":["Define entry criteria",37],"P2.4":["Define exit criteria",37]},"2.2 G3":{"P3.1":["Identify test work products to be developed and test tasks to be performed",38],"P3.2":["Determine estimates for test effort and cost",39]},"2.2 G4":{"P4.1":["Establish the test schedule",40],"P4.2":["Plan for test staffing",40],"P4.3":["Plan stakeholder involvement",40],"P4.4":["Identify test project risks",41],"P4.5":["Establish the test plan",41]},"2.2 G5":{"P5.1":["Review test plan and obtain commitments",42],"P5.2":["Reconcile work and resource levels",42]}},"purpose":"The purpose of Test Planning is to define a test approach based on the identified risks and the defined test strategy, and to establish and maintain well-founded plans for performing and managing the testing activities."},"2.3":{"unit":"K2","page":44,"goals":{"2.3 G1":{"P1.1":["Monitor test planning parameters",45],"P1.2":["Monitor test environment resources provided and used",45],"P1.3":["Monitor test project risks",46],"P1.4":["Report and discuss test progress",46],"P1.5":["Conduct test progress milestone reviews",47]},"2.3 G2":{"P2.1":["Check against entry criteria",47],"P2.2":["Monitor defects",48],"P2.3":["Monitor product risks",48],"P2.4":["Monitor exit criteria",48],"P2.5":["Report and discuss product quality",49],"P2.6":["Conduct product quality milestone reviews",49]},"2.3 G3":{"P3.1":["Analyze issues",50],"P3.2":["Take corrective action",50],"P3.3":["Manage corrective action",51]}},"purpose":"The purpose of Test Monitoring and Control is to provide an understanding of test progress and product quality so that appropriate corrective actions can be taken when test progress or product quality deviate significantly from plan or expectations."},"2.4":{"unit":"K3","page":52,"goals":{"2.4 G1":{"P1.1":["Study and analyze the test basis",53],"P1.2":["Identify and prioritize test conditions",53],"P1.3":["Identify and prioritize test cases",54],"P1.4":["Identify specific test data",54],"P1.5":["Maintain horizontal traceability with requirements",55]},"2.4 G2":{"P2.1":["Implement test cases",55],"P2.2":["Create specific test data",55],"P2.3":["Specify smoke test",56],"P2.4":["Develop test execution schedule",56]},"2.4 G3":{"P3.1":["Perform smoke test",57],"P3.2":["Execute test cases",57],"P3.3":["Report test incidents",57],"P3.4":["Establish test log",58]},"2.4 G4":{"P4.1":["Decide on disposition of incidents",58],"P4.2":["Perform appropriate actions to close test incidents",59],"P4.3":["Monitor and communicate the status of test incidents",59]}},"purpose":"The purpose of Test Design and Execution is to improve test capability during test design and execution by identifying test conditions as a basis for developing test procedures, test charters and automated test scripts, performing a structured test execution process and managing test incidents to closure."},"2.5":{"unit":"K3","page":60,"goals":{"2.5 G1":{"P1.1":["Elicit test environment and generic test data needs",61],"P1.2":["Develop test environment and generic test data requirements",61],"P1.3":["Analyze test environment and generic test data requirements",62]},"2.5 G2":{"P2.1":["Implement the test environment",62],"P2.2":["Create generic test data",63],"P2.3":["Specify test environment smoke test",63],"P2.4":["Perform test environment smoke test",63]},"2.5 G3":{"P3.1":["Perform test environment management",64],"P3.2":["Perform generic test data management",64],"P3.3":["Coordinate the availability and usage of the test environments",65],"P3.4":["Report and manage test environment incidents",65]}},"purpose":"The purpose of Test Environment is to establish and maintain an adequate environment, including test data, in which it is possible to execute the tests in a manageable and repeatable way."},"2.6":{"unit":"K1","page":66,"goals":{"2.6 G1":{"P1.1":["Define organizational test directives",67],"P1.2":["Identify information needs and use collected information",67],"P1.3":["Assign authority for test process improvement",68],"P1.4":["Provide resources for test process improvement",68]},"2.6 G2":{"P2.1":["Develop and maintain test processes",68],"P2.2":["Train people",69],"P2.3":["Provide resources to perform the test processes",69],"P2.4":["Monitor implementation",69]},"2.6 G3":{"P3.1":["Develop a configuration and change management system",70],"P3.2":["Identify test items to be placed under configuration management",70],"P3.3":["Develop and use versions of test items under configuration management",71]}},"purpose":"The purpose of Implementation and Habit is to establish and maintain an organizational environment in which performing the test processes and test process improvement are supported and can successfully be institutionalized at project, team or organizational unit level."}}, GOALS={"2.1 G1":"Test Policy and Strategy · Establish a Test Policy (28)","2.1 G2":"Test Policy and Strategy · Establish a Test Strategy (30)","2.1 G3":"Test Policy and Strategy · Establish Test Performance Indicators (31)","2.2 G1":"Test Planning · Perform a Product Risk Assessment (34)","2.2 G2":"Test Planning · Establish a Test Approach (35)","2.2 G3":"Test Planning · Establish Test Estimates (38)","2.2 G4":"Test Planning · Develop a Test Plan (40)","2.2 G5":"Test Planning · Obtain Commitment to the Test Plan (42)","2.3 G1":"Test Monitoring and Control · Monitor Test Progress (45)","2.3 G2":"Test Monitoring and Control · Monitor Product Quality (47)","2.3 G3":"Test Monitoring and Control · Manage Corrective Actions to Closure (50)","2.4 G1":"Test Design and Execution · Perform Test Analysis and Design (53)","2.4 G2":"Test Design and Execution · Perform Test Implementation (55)","2.4 G3":"Test Design and Execution · Perform Test Execution (57)","2.4 G4":"Test Design and Execution · Manage Test Incidents to Closure (58)","2.5 G1":"Test Environment · Develop Test Environment Requirements (61)","2.5 G2":"Test Environment · Perform Test Environment Implementation (62)","2.5 G3":"Test Environment · Manage and Control Test Environments (64)","2.6 G1":"Implementation and Habit · Establish Governance (67)","2.6 G2":"Implementation and Habit · Implement Infrastructure (68)","2.6 G3":"Implementation and Habit · Manage Configurations (70)"}</script>
+<script>var TEAM={"reviews":{"bridgePlan":{"goal":"2.5 G1","practice":"P1.2","page":"61","evidence":"E1 • Crossing log. The keeper used dry ropes yesterday. Overnight rain soaked the crossing. The charter explicitly covers both conditions.","prompt":"What must the test site be able to reproduce?","options":["More dry runs with different weights","The same load on dry and soaked ropes","A new dry rope for each attempt"],"correct":1,"why":"The promise covers two rope conditions. Make wet and dry setups a priority and compare them at the same load. This turns a real operating need into a reproducible environment requirement.","misconception":"Repeating a dry run improves confidence only for that setup. It leaves the rain condition untested."},"bridge":{"goal":"2.3 G2","practice":"P2.3","page":"48","evidence":"E2 • Risk register. R1 tracks loss of support under wet load. Its status was uncertain before this run. The warden needs an update against R1.","prompt":"How should the new observations affect R1?","options":["Close R1 whenever most rows pass","Replace R1 with a count of trials","Link results to R1 and retain any untested exposure"],"correct":2,"why":"Compare the rows with the risk recorded during planning. A wet-load failure raises concern. Passing samples narrow uncertainty only for the loads and conditions observed. Record the residual exposure.","misconception":"A pass percentage hides which combinations ran. A missing wet-load trial leaves the risk unresolved."},"remedyPlan":{"goal":"2.4 G1","practice":"P1.3","page":"54","evidence":"E3 • Fictional simulator. The reed-paper rule includes the upper endpoint of six drops. You have three slots to investigate that endpoint at a fixed eligible weight.","prompt":"Which set best distinguishes behavior on either side of the upper limit?","options":["5, 6 and 7 at the same eligible weight","2, 3 and 4 at the same eligible weight","6 at three different weights"],"correct":0,"why":"Derive cases just below, on and just above the upper limit. For the fictional rule, five and six fall inside the range and seven falls outside. Keep weight fixed to isolate the variable.","misconception":"Testing a nearby value alone can miss a defect confined to the endpoint."},"remedy":{"goal":"2.2 G1","practice":"P1.2","page":"35","evidence":"E4 • Next batch. The dispenser often stops at the upper mark. A wrong dose can harm the fictional patient. A faded decorative seal has also been reported, but the instructions are legible.","prompt":"Which risk deserves the first test slot in the next batch?","options":["Check the decorative seal first because it is quick","Prioritize the upper mark given exposure and potential harm","Split time equally between every reported issue"],"correct":1,"why":"The upper mark is used often and a failure could cause harm. Rank product risks by likelihood and impact, then use the trial record to update the priority for the next batch.","misconception":"Equal effort for every issue can leave the highest exposure poorly tested. Frequency and consequences both matter."},"gatePlan":{"goal":"2.1 G2","practice":"P2.1","page":"30","evidence":"E5 • Brann says he cast the wheel himself, but Orsu later had a single tooth recut. So somewhere inside the range there is a part that was changed. The guild needs a reusable strategy for all gates.","prompt":"Which rule should the guild adopt for testing changed mechanisms across all gates?","options":["Check both endpoints only","Repeat the lightest load at every gate","Combine boundary checks with interior tests around changed parts"],"correct":2,"why":"A test strategy decides in advance which test design techniques are used, and for which risks. For a range rule such as 20 to 60, the strategy should ask for more than the two ends: split the range into partitions and pick values from inside it too. The place that was changed (the recut tooth) is a higher risk, and the strategy points test effort there.","misconception":"\"If both ends of the range (20 and 60) pass, every value in between passes too.\" Not so: boundary values only test the edges, and a fault can sit inside the range. Choose values with the technique the strategy names (partitioning plus boundaries), not at random."},"gate":{"goal":"2.6 G3","practice":"P3.3","page":"71","evidence":"E6 • The old certificate identifies wheel A. A repair slip says a tooth was recut after approval. The current wheel has no updated version record. The council needs a traceable decision.","prompt":"How should the council treat the old approval after the tooth was changed?","options":["Identify the changed version, link its results and reassess approval","Carry over the earlier approval automatically","Keep only the most recent pass count"],"correct":0,"why":"A test result holds only for the version that was tested. The wheel may have been sound when it was cast, but a tooth was changed later and the change was never recorded. If configuration management does not track which version was tested and what changed afterwards, an old \"passed\" is wrongly carried over to the new part. The seal must rest on evidence from the version it is pressed on.","misconception":"\"A part that passed once always passes; the old approval still covers its new state.\" Not so: after a change the part is a new version. Approval goes to a part whose version and changes are recorded, and it is retested when needed."}},"case":"You wake at the edge of a pond with no memory. A ring that does not fit hangs from your neck. When the villagers see it, they take you for the king's Measurer: until the Measurer calls a thing sound, nobody crosses the bridge, nobody takes the remedy, and the gate stays shut. Orsu the merchant wants the ring pressed on the bridge and the gate before the salt caravan arrives at the new moon, and he offers you a bribe. For each object you are given its promise (its rule): the bridge holds up to 300 kilos, the fictional remedy is safe at 2 to 6 drops for a weight of at least 40 kg, the gate holds between 20 and 60 stones. You write down what you expect before each trial, then you run it. Whether you catch the faults decides who you are and how the story ends."}, MODEL={"2.1":{"unit":"K1","page":27,"goals":{"2.1 G1":{"P1.1":["Define test goals",28],"P1.2":["Define test policy",29],"P1.3":["Distribute the test policy to stakeholders",29]},"2.1 G2":{"P2.1":["Define test strategy",30],"P2.2":["Distribute the test strategy to the stakeholder",31]},"2.1 G3":{"P3.1":["Define test performance indicators",31],"P3.2":["Deploy test performance indicators",32]}},"purpose":"The purpose of the Test Policy and Strategy process area is to develop and establish a test policy, and an organization-wide or program-wide test strategy in which the test activities, e.g., test types and test levels, are defined. To measure test performance, the value of test activities and expose areas for improvement, test performance indicators are introduced."},"2.2":{"unit":"K2","page":33,"goals":{"2.2 G1":{"P1.1":["Identify product risks",34],"P1.2":["Analyze product risks",35]},"2.2 G2":{"P2.1":["Identify items and features to be tested",35],"P2.2":["Define the test approach",35],"P2.3":["Define entry criteria",37],"P2.4":["Define exit criteria",37]},"2.2 G3":{"P3.1":["Identify test work products to be developed and test tasks to be performed",38],"P3.2":["Determine estimates for test effort and cost",39]},"2.2 G4":{"P4.1":["Establish the test schedule",40],"P4.2":["Plan for test staffing",40],"P4.3":["Plan stakeholder involvement",40],"P4.4":["Identify test project risks",41],"P4.5":["Establish the test plan",41]},"2.2 G5":{"P5.1":["Review test plan and obtain commitments",42],"P5.2":["Reconcile work and resource levels",42]}},"purpose":"The purpose of Test Planning is to define a test approach based on the identified risks and the defined test strategy, and to establish and maintain well-founded plans for performing and managing the testing activities."},"2.3":{"unit":"K2","page":44,"goals":{"2.3 G1":{"P1.1":["Monitor test planning parameters",45],"P1.2":["Monitor test environment resources provided and used",45],"P1.3":["Monitor test project risks",46],"P1.4":["Report and discuss test progress",46],"P1.5":["Conduct test progress milestone reviews",47]},"2.3 G2":{"P2.1":["Check against entry criteria",47],"P2.2":["Monitor defects",48],"P2.3":["Monitor product risks",48],"P2.4":["Monitor exit criteria",48],"P2.5":["Report and discuss product quality",49],"P2.6":["Conduct product quality milestone reviews",49]},"2.3 G3":{"P3.1":["Analyze issues",50],"P3.2":["Take corrective action",50],"P3.3":["Manage corrective action",51]}},"purpose":"The purpose of Test Monitoring and Control is to provide an understanding of test progress and product quality so that appropriate corrective actions can be taken when test progress or product quality deviate significantly from plan or expectations."},"2.4":{"unit":"K3","page":52,"goals":{"2.4 G1":{"P1.1":["Study and analyze the test basis",53],"P1.2":["Identify and prioritize test conditions",53],"P1.3":["Identify and prioritize test cases",54],"P1.4":["Identify specific test data",54],"P1.5":["Maintain horizontal traceability with requirements",55]},"2.4 G2":{"P2.1":["Implement test cases",55],"P2.2":["Create specific test data",55],"P2.3":["Specify smoke test",56],"P2.4":["Develop test execution schedule",56]},"2.4 G3":{"P3.1":["Perform smoke test",57],"P3.2":["Execute test cases",57],"P3.3":["Report test incidents",57],"P3.4":["Establish test log",58]},"2.4 G4":{"P4.1":["Decide on disposition of incidents",58],"P4.2":["Perform appropriate actions to close test incidents",59],"P4.3":["Monitor and communicate the status of test incidents",59]}},"purpose":"The purpose of Test Design and Execution is to improve test capability during test design and execution by identifying test conditions as a basis for developing test procedures, test charters and automated test scripts, performing a structured test execution process and managing test incidents to closure."},"2.5":{"unit":"K3","page":60,"goals":{"2.5 G1":{"P1.1":["Elicit test environment and generic test data needs",61],"P1.2":["Develop test environment and generic test data requirements",61],"P1.3":["Analyze test environment and generic test data requirements",62]},"2.5 G2":{"P2.1":["Implement the test environment",62],"P2.2":["Create generic test data",63],"P2.3":["Specify test environment smoke test",63],"P2.4":["Perform test environment smoke test",63]},"2.5 G3":{"P3.1":["Perform test environment management",64],"P3.2":["Perform generic test data management",64],"P3.3":["Coordinate the availability and usage of the test environments",65],"P3.4":["Report and manage test environment incidents",65]}},"purpose":"The purpose of Test Environment is to establish and maintain an adequate environment, including test data, in which it is possible to execute the tests in a manageable and repeatable way."},"2.6":{"unit":"K1","page":66,"goals":{"2.6 G1":{"P1.1":["Define organizational test directives",67],"P1.2":["Identify information needs and use collected information",67],"P1.3":["Assign authority for test process improvement",68],"P1.4":["Provide resources for test process improvement",68]},"2.6 G2":{"P2.1":["Develop and maintain test processes",68],"P2.2":["Train people",69],"P2.3":["Provide resources to perform the test processes",69],"P2.4":["Monitor implementation",69]},"2.6 G3":{"P3.1":["Develop a configuration and change management system",70],"P3.2":["Identify test items to be placed under configuration management",70],"P3.3":["Develop and use versions of test items under configuration management",71]}},"purpose":"The purpose of Implementation and Habit is to establish and maintain an organizational environment in which performing the test processes and test process improvement are supported and can successfully be institutionalized at project, team or organizational unit level."}}, GOALS={"2.1 G1":"Test Policy and Strategy · Establish a Test Policy (28)","2.1 G2":"Test Policy and Strategy · Establish a Test Strategy (30)","2.1 G3":"Test Policy and Strategy · Establish Test Performance Indicators (31)","2.2 G1":"Test Planning · Perform a Product Risk Assessment (34)","2.2 G2":"Test Planning · Establish a Test Approach (35)","2.2 G3":"Test Planning · Establish Test Estimates (38)","2.2 G4":"Test Planning · Develop a Test Plan (40)","2.2 G5":"Test Planning · Obtain Commitment to the Test Plan (42)","2.3 G1":"Test Monitoring and Control · Monitor Test Progress (45)","2.3 G2":"Test Monitoring and Control · Monitor Product Quality (47)","2.3 G3":"Test Monitoring and Control · Manage Corrective Actions to Closure (50)","2.4 G1":"Test Design and Execution · Perform Test Analysis and Design (53)","2.4 G2":"Test Design and Execution · Perform Test Implementation (55)","2.4 G3":"Test Design and Execution · Perform Test Execution (57)","2.4 G4":"Test Design and Execution · Manage Test Incidents to Closure (58)","2.5 G1":"Test Environment · Develop Test Environment Requirements (61)","2.5 G2":"Test Environment · Perform Test Environment Implementation (62)","2.5 G3":"Test Environment · Manage and Control Test Environments (64)","2.6 G1":"Implementation and Habit · Establish Governance (67)","2.6 G2":"Implementation and Habit · Implement Infrastructure (68)","2.6 G3":"Implementation and Habit · Manage Configurations (70)"}</script>
 <script>
 /* content/story.js */
 /* THE BORROWED RING - story draft (general storyline, first playable).
@@ -4576,7 +4588,7 @@ var Study = (function () {
       add('p','For software engineering students with basic testing knowledge. Allow 30–45 minutes for individual play. Compare inputs, select goals and justify a decision with a trial record.');
       if(TEAM.case)add('p',TEAM.case);
     }
-    add('p','Optional practice • 8 short answers • No names or personal information. Responses stay in this browser unless you export them.');
+    add('p','Eight short answers • For the pilot, complete all eight before and after play. Avoid personal details. Responses stay on this device unless you export them.');
     const answers=data[phase] ||= [];
     questions.forEach((q,i)=>{
       const f=add('textarea','',add('label',(i+1)+'. '+q));
@@ -4586,41 +4598,76 @@ var Study = (function () {
       f.oninput=()=>{answers[i]=f.value;save();};
     });
     button(before?'Enter the world':'Compare answers',()=>{
+      const missing=Array.from(popup.querySelectorAll('textarea')).find(f=>!f.value.trim());
+      if(missing){missing.setCustomValidity('Answer each item or enter “I don’t know”.');missing.reportValidity();missing.addEventListener('input',()=>missing.setCustomValidity(''),{once:true});return;}
       if (!before) data.finished ||= Date.now();
       save(); popup.close();done();
     },true);
-    button(before?'Skip to story':'Close',()=>{popup.close();if(before)done();});
+    button(before?'Skip for free play':'Close',()=>{popup.close();if(before)done();});
     popup.oncancel=()=>{if(before)done();};
   }
   const modes={pair:'Controlled pair • vary one input',spread:'Range check • three distinct values'};
+  function decision(basis){
+    const group=add('fieldset','');
+    add('legend',basis.prompt,group);
+    const radios=basis.options.map((option,i)=>{
+      const label=add('label','',group);
+      const radio=add('input','',label);
+      radio.type='radio';radio.name='decision';radio.value=i;radio.required=true;
+      label.append(document.createTextNode(' '+option));
+      return radio;
+    });
+    return {group,read:()=>radios.findIndex(x=>x.checked),valid:()=>radios[0].reportValidity()};
+  }
+  function optionsFor(id) {
+    const group={
+      bridgePlan:['2.2 G3','2.5 G1','2.4 G3','2.1 G1'],
+      bridge:['2.4 G2','2.6 G3','2.3 G2','2.2 G5'],
+      remedyPlan:['2.4 G1','2.3 G1','2.5 G3','2.1 G3'],
+      remedy:['2.6 G2','2.4 G4','2.1 G1','2.2 G1'],
+      gatePlan:['2.3 G1','2.1 G2','2.6 G1','2.2 G3'],
+      gate:['2.5 G2','2.4 G3','2.6 G3','2.3 G3']
+    }[id];
+    const expected=TEAM.reviews[id].goal;
+    if(!group.includes(expected))group[0]=expected;
+    return Object.fromEntries(group.map(k=>[k,k+' · '+GOALS[k]]));
+  }
   function plan(test,id,it,save,start,data) {
     const old=it.plan||{};
     const basis=TEAM.reviews[id+'Plan'];
     show('TMMi Level 2  /  Plan',test.object);
     add('p',test.promise);
     if(basis.evidence) add('p',basis.evidence);
-    const goal=choose('Which goal will guide your tests?',Object.fromEntries(Object.entries(GOALS).map(([k,v])=>[k,k+' · '+v])),old.goal);
+    const pick=decision(basis);
+    const goal=choose('Which goal best supports this process decision?',optionsFor(id+'Plan'),old.goal);
     const axis=choose('Which input will you investigate?',Object.fromEntries(test.params.map(p=>[p.id,p.label])),old.axis);
     if(test.params.length===1) axis.value=test.params[0].id;
     const mode=choose('What evidence will you collect?',modes,old.mode);
+    const cue=add('p','');
     const tip=add('div','');const note=add('p','');note.role='status';
     function update() {
       const param=test.params.find(p=>p.id===axis.value);
       mode.options[2].disabled=!!param && param.max-param.min<2*(param.step||1);
       if(mode.options[2].disabled && mode.value==='spread') mode.value='';
+      cue.textContent={bridge:'Compare wet and dry ropes at the same load.',remedy:'Investigate the upper dose limit with three values at the same eligible weight.',gate:'Compare both limits with a mid-travel weight in one range check.'}[id];
       reference(tip,goal.value);note.textContent='';
     }
+    pick.group.onchange=()=>{note.textContent=''};
     goal.onchange=axis.onchange=update; update();
     button('Open the bench',()=>{
-      if(![goal,axis,mode].every(f=>f.reportValidity()))return;
-      const matched=basis.goal?goal.value===basis.goal:null;
-      (data.plans ||= []).push({id,goal:goal.value,axis:axis.value,mode:mode.value,matched});
+      if(!pick.valid()||![goal,axis,mode].every(f=>f.reportValidity()))return;
+      const shape=id==='bridge'?axis.value==='wet'&&mode.value==='pair':mode.value==='spread'&&(id==='gate'||axis.value==='drops');
+      const selected=pick.read(),matched=goal.value===basis.goal && selected===Number(basis.correct);
+      (data.plans ||= []).push({id,selected,goal:goal.value,axis:axis.value,mode:mode.value,matched:matched&&shape});
       save();
       if(matched===false){
-        note.textContent=[basis.misconception,basis.why,'Review '+basis.goal+' · '+basis.practice+' (p. '+basis.page+').'].join(' ');
+        note.textContent=[selected!==Number(basis.correct)?'Reconsider the process decision.':'Your action fits. Reconsider the goal.',basis.misconception,basis.why,'Review '+basis.goal+' · '+basis.practice+' (p. '+basis.page+').'].join(' ');
         note.scrollIntoView({block:'nearest'});return;
       }
-      it.plan={goal:goal.value,axis:axis.value,mode:mode.value};
+      if(!shape){
+        note.textContent=cue.textContent+' Adjust the input and comparison type.';return;
+      }
+      it.plan={id,selected,goal:goal.value,axis:axis.value,mode:mode.value};
       save();popup.close();start();
     },true);
     button('Back',()=>popup.close());
@@ -4628,6 +4675,8 @@ var Study = (function () {
   }
   function requirement(plan,test,rows) {
     const p=test.params.find(x=>x.id===plan.axis);
+    if(plan.id==='remedy' && !rows.some(a=>a.v.weight>=40 && [5,6,7].every(d=>rows.some(b=>b.v.weight===a.v.weight&&b.v.drops===d))))return 'Use a single eligible weight. Check the upper endpoint and its two immediate neighbors.';
+    if(plan.id==='gate' && (![20,60].every(v=>rows.some(r=>r.v.stones===v))||!rows.some(r=>r.v.stones>=35&&r.v.stones<=45)))return 'Use both limits and a mid-travel weight between 35 and 45 stones.';
     const values=rows.map(r=>r.v[p.id]);
     if(plan.mode==='spread')return new Set(values).size>=3?'':'Use three different values for '+p.label+'.';
     const pair=rows.some(a=>rows.some(b=>a.v[p.id]!==b.v[p.id] && test.params.every(x=>x===p||a.v[x.id]===b.v[x.id])));
@@ -4647,21 +4696,23 @@ var Study = (function () {
     const row=choose('Which trial supports your decision?',options);
     const action=choose('What should happen next?',{record:'Report a demonstrated fault',limited:'Record limited coverage without a confirmed fault',retry:'Revise the plan and run again'});
     if(basis.evidence)add('p',basis.evidence);
-    const reviewGoal=choose('Which TMMi goal supports this decision?',Object.fromEntries(Object.entries(GOALS).map(([k,v])=>[k,k+' · '+v])));
+    const pick=decision(basis);
+    const reviewGoal=choose('Which goal supports the process decision above?',optionsFor(id));
     const source=add('div','');
     const feedback=add('p','');
     feedback.role='status';
     function reset(){feedback.textContent='';commit.hidden=true;evaluate.hidden=false;}
     const evaluate=button('Check decision',()=>{
-      if(!row.reportValidity()||!action.reportValidity()||!reviewGoal.reportValidity())return;
+      if(!pick.valid()||!row.reportValidity()||!action.reportValidity()||!reviewGoal.reportValidity())return;
       const r=result.rows[Number(row.value)-1];
       const proof=r.e===r.p&&r.o!==r.p;
       const valid=action.value==='retry'||(action.value==='record'?proof:!result.caught);
-      const match=!basis.goal||basis.goal===reviewGoal.value;
-      data.log.push({id,plan,reviewGoal:reviewGoal.value,rows:result.rows,trial:Number(row.value),decision:action.value,consistent:valid,goalMatch:basis.goal?match:null});
+      const selected=pick.read(),match=selected===Number(basis.correct)&&basis.goal===reviewGoal.value;
+      data.log.push({id,plan,selected,reviewGoal:reviewGoal.value,rows:result.rows,trial:Number(row.value),decision:action.value,consistent:valid,goalMatch:basis.goal===reviewGoal.value,processMatch:selected===Number(basis.correct)});
       save();
       const lines=[valid?'The selected action is supported by this run.':result.caught?'A trial contradicted the rule. Select the row that demonstrates it.':'This row does not establish a fault. Check the rule, expectation and observation.'];
-      if(basis.goal) lines.push('Team reference • '+basis.goal+' '+GOALS[basis.goal]+' · '+basis.practice+' · p. '+basis.page,basis.why,(!match||!valid)?basis.misconception:'');
+      if(!match)lines.push(selected!==Number(basis.correct)?'Reconsider the process decision.':'Review the selected goal.');
+      if(basis.goal) lines.push('TMMi reference • '+basis.goal+' '+GOALS[basis.goal]+' · '+basis.practice+' · p. '+basis.page,basis.why,(!match||!valid)?basis.misconception:'');
       else lines.push('Goal for discussion • '+reviewGoal.value+' · '+GOALS[reviewGoal.value]+'. Only trial evidence is checked automatically.');
       feedback.textContent=lines.join(' ');
       commit.hidden=false; evaluate.hidden=true;
@@ -4675,32 +4726,44 @@ var Study = (function () {
     const commit=button('Continue',null,true);
     commit.hidden=true;
     reviewGoal.onchange=()=>{reset();reference(source,reviewGoal.value);};
-    row.onchange=action.onchange=reset;
+    pick.group.onchange=row.onchange=action.onchange=reset;
     button('Back to results',()=>popup.close());
     popup.oncancel=null;
   }
-  function report(data) {
+  function report(data,save) {
     show('Learning record  /  This browser','Your field notes');
     add('p',data.log.length+' review attempts across all paths. Compare your explanations with a reviewer. No automatic TMMi rating is assigned.');
     for(const unit of ['K1','K2','K3']){
       const selected=new Set([...(data.plans||[]).map(x=>x.goal),...data.log.map(x=>x.reviewGoal)].filter(k=>k&&MODEL[k.slice(0,3)]?.unit===unit));
       add('p',unit+' • Goals explored: '+([...selected].join(', ')||'—'));
     }
-    data.log.forEach(x=>add('p',x.id+' · '+x.plan.goal+' → '+(x.reviewGoal||'—')+' · trial '+x.trial+' · '+x.decision+' · '+(x.consistent?'supported':'revise')).className='record');
+    data.log.forEach(x=>add('p',x.id+' · '+x.plan.goal+' → '+(x.reviewGoal||'—')+' · trial '+x.trial+' · '+x.decision+' · '+(x.consistent&&x.processMatch&&x.goalMatch?'supported':'revise')).className='record');
+    const feedback=data.feedback ||= [];
+    const code=data.code ||= crypto.getRandomValues(new Uint32Array(2)).join('-');
+    save();
+    const count=a=>questions.filter((q,i)=>a?.[i]?.trim()).length;
+    add('h3','G18 • Pilot feedback');
+    add('p','Pre-test '+count(data.pre)+'/8 • Post-test '+count(data.post)+'/8. '+(data.finished?'':'Partial record. ')+ 'Do not include names or contact details. The download stays on your device.');
+    ['Where did you get stuck, if anywhere?','Describe a decision and how the feedback affected it.','What one thing would you change?'].forEach((q,i)=>{
+      const label=add('label',q);label.lang='en';
+      const f=add('textarea','',label);f.rows=2;f.maxLength=700;f.value=feedback[i]||'';
+      f.oninput=()=>{feedback[i]=f.value;save()};
+    });
+    const note=add('p','');note.role='status';
+    button('Download record (.json)',()=>{
+      const {pre,post,log,started,finished}=data;
+      const record={version:1,build:'g19-release-1',code,questions,pre,post,log,feedback,plans:data.plans||[],completed:!!finished,elapsedMinutes:Math.round(((finished||Date.now())-started)/60000)};
+      const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+      const link=document.createElement('a');link.download='G18-pilot-'+code+'.json';link.href=url;link.click();
+      note.textContent='Check your Downloads folder. If you agree to share, send only your latest JSON file privately to G19.';
+      setTimeout(()=>URL.revokeObjectURL(url),2000);
+    },true);
+    add('h3','Your answers');
     questions.forEach((q,i)=>{
       add('h3',(i+1)+'. '+q);
       add('p','Before • '+(data.pre?.[i]||'—'));
       add('p','After • '+(data.post?.[i]||'—'));
-      const mapped=TEAM.reviews[TEAM.questionTasks[i]];
-      if(data.finished && mapped?.goal)reference(add('div',''),mapped.goal);
-      if(TEAM.keys[i] && data.finished)add('p','Team reference • '+TEAM.keys[i]);
     });
-    button('Download record (.json)',()=>{
-      const {pre,post,log,started,finished}=data;
-      const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,questions,pre,post,log,plans:data.plans||[],elapsedMinutes:finished?Math.round((finished-started)/60000):null},null,2)],{type:'application/json'}));
-      const link=document.createElement('a');link.download='Journey-record.json';link.href=url;link.click();
-      setTimeout(()=>URL.revokeObjectURL(url),2000);
-    },true);
     button('Close',()=>popup.close());popup.oncancel=null;
   }
   return {library,check,plan,review,report,requirement,active:()=>popup.open};
@@ -4714,8 +4777,8 @@ var Game = (function () {
   'use strict';
   var el = TestLab.el;
   var $ = function (id) { return document.getElementById(id); };
-  var SAVE_KEY = 'co10g19.journey.v1';
-  var META_KEY = 'co10g19.journey.meta.v1';
+  var SAVE_KEY = 'co10g19.release1.v1';
+  var META_KEY = 'co10g19.release1.meta.v1';
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function reducedMotion() { return !!(mq && mq.matches); }
 
@@ -5094,7 +5157,7 @@ var Game = (function () {
         stat(foundEndings() + ' / ' + endingNodes().length, 'endings found')),
       el('div', { cls: 'row' },
         el('button', {type:'button', cls:'btn primary',text:'After the journey',onclick:function(){
-          Study.check(study(),'post',persist,function(){ Study.report(study()); });
+          Study.check(study(),'post',persist,function(){ Study.report(study(),persist); });
         }}), again,
         el('button', { type: 'button', cls: 'btn', text: 'Begin again', onclick: beginNew }),
         el('button', { type: 'button', cls: 'btn', text: 'Title screen', onclick: showTitle }))));
@@ -5152,7 +5215,7 @@ var Game = (function () {
       el('h2', { text: 'Resting by the road' }),
       resume,
       el('button', { type: 'button', cls: 'btn', text: 'Journey journal', onclick: function () { openOverlay('journal'); } }),
-      el('button', {type:'button',cls:'btn',text:'Learning record',onclick:function(){Study.report(study());}}),
+      el('button', {type:'button',cls:'btn',text:'Learning record',onclick:function(){Study.report(study(),persist);}}),
       el('button',{type:'button',cls:'btn',text:'K1–K3 field guide',onclick:Study.library}),
       speed,
       el('button', { type: 'button', cls: 'btn', text: 'How to play', onclick: function () { openOverlay('help'); } }),
@@ -5326,7 +5389,7 @@ var Game = (function () {
     button('K1–K3 field guide',Study.library);
     button('How to play', function () { openOverlay('help'); });
     var found = foundEndings();
-    $('title-foot').textContent = found ? 'Endings found: ' + found + ' of ' + endingNodes().length : 'A branching journey. Your choices and your trials decide who you were.';
+    $('title-foot').textContent = found ? 'Endings found: ' + found + ' of ' + endingNodes().length : 'TMMi Level 2  •  K1–K3  •  SENG 440  /  CO10 G19';
     setMode('title');
     layoutTitle();
     focus(first);

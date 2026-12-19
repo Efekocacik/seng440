@@ -4,6 +4,8 @@ A branching journey game for SENG 440 (TMMi v2.0 learning material). You wake be
 
 Team: Kerim Efe Kocacik, Emre Tek (co-group CO10, team G19).
 
+[Play online](https://tkemre.github.io/borrowed-ring-440/) · [Watch the narrated demo](https://tkemre.github.io/borrowed-ring-440/demo/)
+
 ## Play
 
 Open `index.html` in a browser. It is a single file, works offline and needs no server. Progress is saved in the browser's local storage.
@@ -16,7 +18,7 @@ Requires Node.js. No packages to install.
 node build.js
 ```
 
-This reads the sources below, checks the story for broken links and for trials that cannot be caught, and writes `index.html`. The output lists the academic fields the team still has to fill in (`Pending team input`).
+This reads the sources below, checks the story for broken links and for trials that cannot be caught, and writes `index.html`. The output reports mapped goals and any outstanding evaluation data.
 
 ```sh
 node build.js --final
@@ -30,16 +32,20 @@ The strict check for the submission build. It stops with an error while team con
 |---|---|
 | `content/story.js` | Scenes, choices, flags and the three trials |
 | `content/goals.json`, `content/model.json` | TMMi goals and the learning model |
-| `content/team.json` | Team-written review text per trial |
+| `content/team.json` | Decisions, references, review text, marking key and aggregate evaluation fields |
 | `src/art.js`, `src/world.js`, `src/styles.css`, `src/template.html` | Artwork, world renderer and interface |
 | `src/game.js`, `src/testlab.js`, `src/study.js` | Game flow, the test bench and the study tools |
 | `build.js` | Builds `index.html` |
-| `docs/` | Draft user guide and design file |
+| `docs/` | User guide, learning design sheet and design file (include facilitator answers) |
 
-## Status
+## Learning and evaluation
 
-This is a work in progress. The game engine and interface are in place. The TMMi mapping, questions with answer key, misconceptions, evidence, case text, contributions and pilot results are written by the team and are still being added.
+Each location pairs a planning decision with an evidence-based review. K1 covers strategy and testing habits, K2 planning and control, and K3 design, execution and environment. The game provides immediate feedback. Discovery counts and learning scores are separate.
 
-## AI use
+For an independent pilot, send players only the game link. Answer all eight questions before play, finish the journey and answer them again. Download the JSON record and share it privately with the facilitators if you consent. Keep individual responses out of this repository. Facilitators use the guide to score each set out of eight.
 
-AI assistance is declared in the submission's declarations file. The academic content (TMMi mapping, questions, answer key, misconceptions, evidence, case) is the team's own work.
+Participant results and any revisions based on those results are pending. The strict build requires feedback from at least three people.
+
+## Technical verification
+
+With Python, Playwright and Chrome available, run `python3 tools/test_player.py`. Set `GAME_URL` to test a deployed copy. The test uses synthetic answers in an isolated browser session. It checks all locations, rejection and retry, and the record export. Never count its output as participant data.

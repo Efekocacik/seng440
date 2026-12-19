@@ -1,83 +1,135 @@
 {
   "reviews": {
-    "bridge": {
-      "goal": "",
-      "practice": "",
-      "page": "",
-      "why": "",
-      "misconception": "",
-      "evidence": ""
-    },
-    "remedy": {
-      "goal": "",
-      "practice": "",
-      "page": "",
-      "why": "",
-      "misconception": "",
-      "evidence": ""
-    },
-    "gate": {
-      "goal": "2.6 G3",
-      "practice": "P3.3",
-      "page": "",
-      "why": "A test result holds only for the version that was tested. The wheel may have been sound when it was cast, but a tooth was changed later and the change was never recorded. If configuration management does not track which version was tested and what changed afterwards, an old \"passed\" is wrongly carried over to the new part. The seal must rest on evidence from the version it is pressed on.",
-      "misconception": "\"A part that passed once always passes; the old approval still covers its new state.\" Not so: after a change the part is a new version. Approval goes to a part whose version and changes are recorded, and it is retested when needed.",
-      "evidence": "At 40 stones the gate fell (trial 3). The bright tooth slipped in the middle of the chain. Someone filed that tooth so the gate would pass a quick count at twenty and at sixty."
-    },
     "bridgePlan": {
-      "goal": "",
-      "practice": "",
-      "page": "",
-      "why": "",
-      "misconception": "",
-      "evidence": ""
+      "goal": "2.5 G1",
+      "practice": "P1.2",
+      "page": "61",
+      "evidence": "E1 • Crossing log. The keeper used dry ropes yesterday. Overnight rain soaked the crossing. The charter explicitly covers both conditions.",
+      "prompt": "What must the test site be able to reproduce?",
+      "options": [
+        "More dry runs with different weights",
+        "The same load on dry and soaked ropes",
+        "A new dry rope for each attempt"
+      ],
+      "correct": 1,
+      "why": "The promise covers two rope conditions. Make wet and dry setups a priority and compare them at the same load. This turns a real operating need into a reproducible environment requirement.",
+      "misconception": "Repeating a dry run improves confidence only for that setup. It leaves the rain condition untested."
+    },
+    "bridge": {
+      "goal": "2.3 G2",
+      "practice": "P2.3",
+      "page": "48",
+      "evidence": "E2 • Risk register. R1 tracks loss of support under wet load. Its status was uncertain before this run. The warden needs an update against R1.",
+      "prompt": "How should the new observations affect R1?",
+      "options": [
+        "Close R1 whenever most rows pass",
+        "Replace R1 with a count of trials",
+        "Link results to R1 and retain any untested exposure"
+      ],
+      "correct": 2,
+      "why": "Compare the rows with the risk recorded during planning. A wet-load failure raises concern. Passing samples narrow uncertainty only for the loads and conditions observed. Record the residual exposure.",
+      "misconception": "A pass percentage hides which combinations ran. A missing wet-load trial leaves the risk unresolved."
     },
     "remedyPlan": {
-      "goal": "",
-      "practice": "",
-      "page": "",
-      "why": "",
-      "misconception": "",
-      "evidence": ""
+      "goal": "2.4 G1",
+      "practice": "P1.3",
+      "page": "54",
+      "evidence": "E3 • Fictional simulator. The reed-paper rule includes the upper endpoint of six drops. You have three slots to investigate that endpoint at a fixed eligible weight.",
+      "prompt": "Which set best distinguishes behavior on either side of the upper limit?",
+      "options": [
+        "5, 6 and 7 at the same eligible weight",
+        "2, 3 and 4 at the same eligible weight",
+        "6 at three different weights"
+      ],
+      "correct": 0,
+      "why": "Derive cases just below, on and just above the upper limit. For the fictional rule, five and six fall inside the range and seven falls outside. Keep weight fixed to isolate the variable.",
+      "misconception": "Testing a nearby value alone can miss a defect confined to the endpoint."
+    },
+    "remedy": {
+      "goal": "2.2 G1",
+      "practice": "P1.2",
+      "page": "35",
+      "evidence": "E4 • Next batch. The dispenser often stops at the upper mark. A wrong dose can harm the fictional patient. A faded decorative seal has also been reported, but the instructions are legible.",
+      "prompt": "Which risk deserves the first test slot in the next batch?",
+      "options": [
+        "Check the decorative seal first because it is quick",
+        "Prioritize the upper mark given exposure and potential harm",
+        "Split time equally between every reported issue"
+      ],
+      "correct": 1,
+      "why": "The upper mark is used often and a failure could cause harm. Rank product risks by likelihood and impact, then use the trial record to update the priority for the next batch.",
+      "misconception": "Equal effort for every issue can leave the highest exposure poorly tested. Frequency and consequences both matter."
     },
     "gatePlan": {
       "goal": "2.1 G2",
       "practice": "P2.1",
-      "page": "",
+      "page": "30",
+      "evidence": "E5 • Brann says he cast the wheel himself, but Orsu later had a single tooth recut. So somewhere inside the range there is a part that was changed. The guild needs a reusable strategy for all gates.",
+      "prompt": "Which rule should the guild adopt for testing changed mechanisms across all gates?",
+      "options": [
+        "Check both endpoints only",
+        "Repeat the lightest load at every gate",
+        "Combine boundary checks with interior tests around changed parts"
+      ],
+      "correct": 2,
       "why": "A test strategy decides in advance which test design techniques are used, and for which risks. For a range rule such as 20 to 60, the strategy should ask for more than the two ends: split the range into partitions and pick values from inside it too. The place that was changed (the recut tooth) is a higher risk, and the strategy points test effort there.",
-      "misconception": "\"If both ends of the range (20 and 60) pass, every value in between passes too.\" Not so: boundary values only test the edges, and a fault can sit inside the range. Choose values with the technique the strategy names (partitioning plus boundaries), not at random.",
-      "evidence": "Brann says he cast the wheel himself, but Orsu later had a single tooth recut. So somewhere inside the range there is a part that was changed."
+      "misconception": "\"If both ends of the range (20 and 60) pass, every value in between passes too.\" Not so: boundary values only test the edges, and a fault can sit inside the range. Choose values with the technique the strategy names (partitioning plus boundaries), not at random."
+    },
+    "gate": {
+      "goal": "2.6 G3",
+      "practice": "P3.3",
+      "page": "71",
+      "evidence": "E6 • The old certificate identifies wheel A. A repair slip says a tooth was recut after approval. The current wheel has no updated version record. The council needs a traceable decision.",
+      "prompt": "How should the council treat the old approval after the tooth was changed?",
+      "options": [
+        "Identify the changed version, link its results and reassess approval",
+        "Carry over the earlier approval automatically",
+        "Keep only the most recent pass count"
+      ],
+      "correct": 0,
+      "why": "A test result holds only for the version that was tested. The wheel may have been sound when it was cast, but a tooth was changed later and the change was never recorded. If configuration management does not track which version was tested and what changed afterwards, an old \"passed\" is wrongly carried over to the new part. The seal must rest on evidence from the version it is pressed on.",
+      "misconception": "\"A part that passed once always passes; the old approval still covers its new state.\" Not so: after a change the part is a new version. Approval goes to a part whose version and changes are recorded, and it is retested when needed."
     }
   },
   "keys": [
-    "",
-    "",
-    "",
-    "",
+    "Compare likelihood and impact for the competing risks. Prioritize the greatest exposure and justify the choice. A qualitative risk ranking is sufficient.",
+    "Identify the tested version and setup, exact input data and steps, and expected and observed results. A linked case and execution log containing these details also qualify.",
+    "Compare a dated plan with records for the same scope and period. Identify a concrete match or deviation, such as a scheduled test with no execution record, and investigate gaps.",
+    "Identify the blocked risk and its impact. Assign or escalate a corrective action, arrange a new run, and keep the risk visible until the outcome is checked.",
     "First I split the rule into valid and invalid partitions (below 20, 20 to 60, above 60). I pick values on both sides of each boundary (15/20, 60/65). I also add at least one value from inside the range, especially where something was changed or looks risky. The ends alone are not enough.",
     "I ask under which conditions the product will really be used (rain, wet ropes, full load) and write them down as environment requirements. Then I compare the trial environment with that list. If a real-use condition is missing from the trial, the result says nothing about that condition.",
-    "I ask for the record of the trial that showed the fault (input, expected, observed) and for the same trial rerun after the fix, passing. I also ask for a retest showing the fix did not break the nearby boundaries (for example 5 and 6 drops). Without that evidence the fault stays open.",
+    "I ask for the record of the trial that showed the fault (input, expected, observed) and for the same trial rerun after the fix, passing. I also ask for a regression check showing the fix did not break the nearby boundaries (for example 5 and 6 drops). Without that evidence the fault stays open.",
     "I check whether every release and every change is recorded. In the new release I check that the same test is still applied and that its results are stored against the version. If the improvement was made once and then forgotten (like the tooth on the gate), it did not last."
   ],
   "questionTasks": [
-    "",
-    "",
-    "",
-    "",
+    "remedy",
+    "bridgePlan",
+    "bridge",
+    "bridge",
     "gatePlan",
     "bridgePlan",
     "remedy",
     "gate"
   ],
-  "case": "You wake at the edge of a pond with no memory. On your finger is a ring that is not yours. When the villagers see it, they take you for the king's Measurer: until the Measurer calls a thing sound, nobody crosses the bridge, nobody takes the remedy, and the gate stays shut. Orsu the merchant wants the ring pressed on the bridge and the gate before the salt caravan arrives at the new moon, and he offers you a bribe. For each object you are given its promise (its rule): the bridge holds up to 300 kilos, the remedy is safe at 2 to 6 drops, the gate holds between 20 and 60 stones. You write down what you expect before each trial, then you run it. Whether you catch the faults decides who you are and how the story ends.",
+  "case": "You wake at the edge of a pond with no memory. A ring that does not fit hangs from your neck. When the villagers see it, they take you for the king's Measurer: until the Measurer calls a thing sound, nobody crosses the bridge, nobody takes the remedy, and the gate stays shut. Orsu the merchant wants the ring pressed on the bridge and the gate before the salt caravan arrives at the new moon, and he offers you a bribe. For each object you are given its promise (its rule): the bridge holds up to 300 kilos, the fictional remedy is safe at 2 to 6 drops for a weight of at least 40 kg, the gate holds between 20 and 60 stones. You write down what you expect before each trial, then you run it. Whether you catch the faults decides who you are and how the story ends.",
   "contributions": [
-    "",
-    ""
+    "Emre Tek coordinated the game integration and measurement workflow. His uploads include the study module, test bench, build tools and guides. The integrated release covers the bridge and draught tasks and questions 1–4.",
+    "Kerim Efe Kocacık contributed the world, artwork, story, interface and repository guide. His content update covers the gate plan and review, case narrative and questions 5–8."
   ],
   "pilot": {
     "count": "",
     "results": "",
     "observations": "",
     "changes": ""
-  }
+  },
+  "questionRefs": [
+    "2.2 G1 · P1.2 Analyze product risks (p. 35)",
+    "2.4 G3 · P3.4 Establish test log (p. 58)",
+    "2.3 G1 · P1.1 Monitor test planning parameters (p. 45)",
+    "2.3 G3 · P3.2 Take corrective action (p. 50)",
+    "2.4 G1 · P1.3 Identify and prioritize test cases (p. 54)",
+    "2.5 G1 · P1.2 Develop test environment and generic test data requirements (p. 61)",
+    "2.4 G4 · P4.2 Perform appropriate actions to close test incidents (p. 59)",
+    "2.6 G2 · P2.4 Monitor implementation (p. 69)"
+  ]
 }
