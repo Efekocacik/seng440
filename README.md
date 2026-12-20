@@ -44,7 +44,7 @@ Each location pairs a planning decision with an evidence-based review. K1 covers
 
 For an independent pilot, send players only the game link. Answer all eight questions before play, finish the journey and answer them again. Download the JSON record and share it privately with the facilitators if you consent. Keep individual responses out of this repository. Facilitators use the guide to score each set out of eight.
 
-Participant results and any revisions based on those results are pending. The strict build requires feedback from at least three people.
+Three students reported participation. Two paired response sets were used for descriptive scoring. See the design file (page 7) for evidence limitations, observations and revisions.
 
 ## Technical verification
 

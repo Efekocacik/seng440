@@ -117,10 +117,10 @@
     "Kerim Efe Kocacık contributed the world, artwork, story, interface and repository guide. His content update covers the gate plan and review, case narrative and questions 5–8."
   ],
   "pilot": {
-    "count": "",
-    "results": "",
-    "observations": "",
-    "changes": ""
+    "count": 3,
+    "results": "Three reported participants. Two paired records averaged 1/8 before and 4/8 after (+3). One export identified an automated run and was excluded from the means. One included record lacks build and session identifiers.",
+    "observations": "Two participants found long goal lists difficult. The bridge comparison was easy to overlook. A reviewer wanted clearer feedback on the selected goal and the rule.",
+    "changes": "The current release narrows the goal list, shows the comparison before trials and checks the goal independently of the evidence. Learner follow-up remains pending."
   },
   "questionRefs": [
     "2.2 G1 · P1.2 Analyze product risks (p. 35)",
