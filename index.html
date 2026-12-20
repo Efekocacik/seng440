@@ -4654,20 +4654,28 @@ var Study = (function () {
     }
     pick.group.onchange=()=>{note.textContent=''};
     goal.onchange=axis.onchange=update; update();
-    button('Open the bench',()=>{
+    let misses=0;
+    const go=button('Open the bench',()=>{
       if(!pick.valid()||![goal,axis,mode].every(f=>f.reportValidity()))return;
       const shape=id==='bridge'?axis.value==='wet'&&mode.value==='pair':mode.value==='spread'&&(id==='gate'||axis.value==='drops');
       const selected=pick.read(),matched=goal.value===basis.goal && selected===Number(basis.correct);
       (data.plans ||= []).push({id,selected,goal:goal.value,axis:axis.value,mode:mode.value,matched:matched&&shape});
       save();
-      if(matched===false){
-        note.textContent=[selected!==Number(basis.correct)?'Reconsider the process decision.':'Your action fits. Reconsider the goal.',basis.misconception,basis.why,'Review '+basis.goal+' · '+basis.practice+' (p. '+basis.page+').'].join(' ');
+      const ok=matched&&shape;
+      if(!ok&&misses<2){
+        misses++;
+        note.textContent=(!matched?[selected!==Number(basis.correct)?'Reconsider the process decision.':'Your action fits. Reconsider the goal.',basis.misconception,basis.why,'Review '+basis.goal+' · '+basis.practice+' (p. '+basis.page+').'].join(' '):cue.textContent+' Adjust the input and comparison type.')+(misses>=2?' Press the button again to go on anyway. The review will show what the team chose.':'');
+        if(misses>=2)go.textContent='Open the bench anyway';
         note.scrollIntoView({block:'nearest'});return;
       }
-      if(!shape){
-        note.textContent=cue.textContent+' Adjust the input and comparison type.';return;
+      const flaws=[];
+      if(!ok){
+        if(selected!==Number(basis.correct))flaws.push('Process decision: the team chose "'+basis.options[Number(basis.correct)]+'".');
+        if(goal.value!==basis.goal)flaws.push('Goal: the team chose '+basis.goal+' · '+GOALS[basis.goal]+' · '+basis.practice+' (p. '+basis.page+').');
+        if(!shape)flaws.push(cue.textContent+' (input and comparison type)');
+        flaws.push(basis.why);
       }
-      it.plan={id,selected,goal:goal.value,axis:axis.value,mode:mode.value};
+      it.plan={id,selected,goal:goal.value,axis:axis.value,mode:mode.value,flaws};
       save();popup.close();start();
     },true);
     button('Back',()=>popup.close());
@@ -4687,6 +4695,7 @@ var Study = (function () {
     show('TMMi Level 2  /  Review',test.object);
     add('p',plan.goal+' · '+GOALS[plan.goal]);
     add('p',test.promise);
+    if(plan.flaws?.length){add('h3','Plan check • you went on without the team plan');add('p',plan.flaws.join(' '));}
     const word=v=>test.outcomeWords[v?0:1];
     const options={};
     result.rows.forEach((r,i)=>{
@@ -4702,24 +4711,28 @@ var Study = (function () {
     const feedback=add('p','');
     feedback.role='status';
     function reset(){feedback.textContent='';commit.hidden=true;evaluate.hidden=false;}
+    let tries=0;
     const evaluate=button('Check decision',()=>{
       if(!pick.valid()||!row.reportValidity()||!action.reportValidity()||!reviewGoal.reportValidity())return;
       const r=result.rows[Number(row.value)-1];
       const proof=r.e===r.p&&r.o!==r.p;
       const valid=action.value==='retry'||(action.value==='record'?proof:!result.caught);
       const selected=pick.read(),match=selected===Number(basis.correct)&&basis.goal===reviewGoal.value;
+      tries++;
       data.log.push({id,plan,selected,reviewGoal:reviewGoal.value,rows:result.rows,trial:Number(row.value),decision:action.value,consistent:valid,goalMatch:basis.goal===reviewGoal.value,processMatch:selected===Number(basis.correct)});
       save();
       const lines=[valid?'The selected action is supported by this run.':result.caught?'A trial contradicted the rule. Select the row that demonstrates it.':'This row does not establish a fault. Check the rule, expectation and observation.'];
       if(!match)lines.push(selected!==Number(basis.correct)?'Reconsider the process decision.':'Review the selected goal.');
       if(basis.goal) lines.push('TMMi reference • '+basis.goal+' '+GOALS[basis.goal]+' · '+basis.practice+' · p. '+basis.page,basis.why,(!match||!valid)?basis.misconception:'');
       else lines.push('Goal for discussion • '+reviewGoal.value+' · '+GOALS[reviewGoal.value]+'. Only trial evidence is checked automatically.');
+      if((!valid||!match)&&tries>=2)lines.push('You can continue anyway. The reference above shows what the team chose.');
       feedback.textContent=lines.join(' ');
       commit.hidden=false; evaluate.hidden=true;
       const redo=action.value==='retry';
-      commit.textContent=redo?'Revise plan':'Continue the journey';
-      commit.hidden=!valid||!match;
-      if(!valid||!match)evaluate.hidden=false;
+      const stuck=!valid||!match;
+      commit.textContent=redo?'Revise plan':stuck?'Continue anyway':'Continue the journey';
+      commit.hidden=stuck&&tries<2;
+      if(stuck)evaluate.hidden=false;
       commit.onclick=()=>{popup.close();if(redo)retry();else advance();};
       feedback.scrollIntoView({block:'nearest'});
     },true);
