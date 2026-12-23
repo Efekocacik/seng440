@@ -1,0 +1,316 @@
+<!doctype html><meta charset="utf-8"><title>Demo stage</title>
+<style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#06100f;font-family:"Iowan Old Style",Palatino,Georgia,serif;color:#f4eedc}
+iframe{position:absolute;left:0;top:0;width:1506px;height:744px;border:0;transform:scale(.85);transform-origin:0 0}
+#bar{position:absolute;left:0;bottom:0;width:1280px;height:88px;display:flex;align-items:center;gap:24px;z-index:10;padding:0 32px;box-sizing:border-box;background:#091a1b;border-top:2px solid #8d7442}
+#ch{font:700 12px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:#62c0ad;width:150px;flex:none}
+#cap{font-size:24px;line-height:1.3}
+#card{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#06100f;text-align:center;opacity:0;pointer-events:none;transition:opacity .45s}
+#card.on{opacity:1}
+#card h1{margin:0;font-size:64px;font-weight:600;color:#e3bd6a}
+#card p{margin:0;font-size:26px;color:#9db5ad;max-width:900px;line-height:1.4}
+#cur{position:absolute;left:640px;top:360px;z-index:8;width:26px;height:26px;pointer-events:none;transition:left .5s ease,top .5s ease}
+#ring{position:absolute;z-index:7;width:40px;height:40px;margin:-20px;border:3px solid #ffe4a8;border-radius:50%;opacity:0;pointer-events:none}
+#ring.go{animation:r .5s ease-out}
+@keyframes r{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.5)}}
+</style>
+<iframe id="game"></iframe>
+<div id="bar"><div id="ch"></div><div id="cap"></div></div>
+<div id="ring"></div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#fff" stroke="#000" stroke-width="1.6"/></svg>
+<div id="card" class="on"><h1>The Borrowed Ring</h1><p>A branching TMMi Level 2 journey · SENG 440 · Team G19</p></div>
+<script>
+'use strict';
+const CAPTIONS = {
+  intro: "The Borrowed Ring is a TMMi Level 2 journey, made by team G19.",
+  who: "It is for software engineering students who know basic testing, playing alone for 30 to 45 minutes.",
+  pre: "Each journey starts and ends with the same eight short questions. For this demo we skip to free play.",
+  wake: "You wake beside a pond with no memory. Your choices change what people say and which paths stay open.",
+  walk: "Follow the marker to travel. The arrow keys move you, and Enter advances the story.",
+  guide: "The field guide lists Level 2 in three units, with goals, practices and source pages.",
+  bridge: "The bridge keeper claims the rope bridge holds up to 300 kilograms, wet or dry.",
+  plan: "Before any trial you decide what to test, and which TMMi goal supports that decision.",
+  wrong: "We choose more dry runs. The feedback explains the gap: the wet condition stays untested.",
+  right: "Now we compare wet and dry ropes at the same load, under area 2.5, Test Environment.",
+  one: "One trial is not a controlled comparison, so the bench will not run yet.",
+  pair: "The load stays at 300 kilograms. Only the rope condition changes.",
+  caught: "The dry trial passes. The wet trial breaks the promise. A flaw is caught.",
+  miscite: "We cite the dry row by mistake. The feedback asks us to look again.",
+  cite: "The wet row supports the report. The risk is updated with this evidence.",
+  remedy: "The healer says her draught is safe from 2 to 6 drops.",
+  limit: "We sample around the upper limit: 5, 6 and 7 drops.",
+  predict: "Before the run, we write down the result the rule predicts for each dose.",
+  harmful: "At six drops the draught is harmful, at a value the rule calls safe.",
+  rank: "Next, rank the risks by likelihood and harm. A faded seal can wait.",
+  gate: "The merchant says the gate stays up with any weight from 20 to 60 stones.",
+  inside: "One tooth was recut, so we test both limits and a value inside the range.",
+  drop: "Both limits hold, but the gate drops in the middle.",
+  version: "The old approval does not cover the changed part. It needs fresh evidence.",
+  ending: "What you caught and what you missed decide which endings are open.",
+  result: "All three flaws were caught. This is one of six possible endings.",
+  post: "After the journey you answer the same eight questions and compare your reasoning.",
+  record: "The learning record keeps every decision. You can download it and choose whether to share it.",
+  end: "Play it in the browser. Nothing to install."
+};
+const Z = .85;
+const $ = s => game.contentDocument.querySelector(s);
+const $$ = s => [...game.contentDocument.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const shown = e => !!e && e.getClientRects().length > 0 && game.contentWindow.getComputedStyle(e).visibility !== 'hidden';
+const log = [], cuts = [];
+let DUR = {}, TEAM, busyUntil = 0;
+
+async function until(fn, what) {
+  for (let i = 0; i < 900; i++) { const v = fn(); if (v) return v; await sleep(100); }
+  throw new Error('timed out: ' + what);
+}
+const settle = () => sleep(Math.max(0, busyUntil - Date.now()));
+async function say(key) {
+  await settle();
+  cap.textContent = CAPTIONS[key];
+  // narration starts when the caption has been painted, not when it was set
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  log.push({ key, at: Date.now() });
+  busyUntil = Date.now() + DUR[key] * 1000 + 500;
+}
+async function title(h, p, key, ms) {
+  await settle();
+  card.querySelector('h1').textContent = h;
+  card.querySelector('p').textContent = p;
+  card.classList.add('on'); cur.style.opacity = 0; cap.textContent = '';
+  await sleep(500);
+  if (key) { await say(key); await settle(); } else await sleep(ms || 1500);
+}
+const uncard = async () => { card.classList.remove('on'); cur.style.opacity = 1; await sleep(450); };
+
+async function point(el) {
+  const r0 = el.getBoundingClientRect();
+  if (r0.top < 40 || r0.bottom > game.contentWindow.innerHeight - 32) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); await sleep(700); }
+  const r = el.getBoundingClientRect();
+  const x = Z * (r.left + Math.min(r.width / 2, 220)), y = Z * (r.top + r.height / 2);
+  cur.style.left = x + 'px'; cur.style.top = y + 'px';
+  await sleep(540);
+  return [x, y];
+}
+async function click(target) {
+  const el = typeof target === 'string' && target.startsWith('=')
+    ? await until(() => $$('button').find(b => shown(b) && b.textContent.includes(target.slice(1))), target)
+    : typeof target === 'string' ? await until(() => shown($(target)) && $(target), target) : target;
+  const [x, y] = await point(el);
+  ring.style.left = x + 'px'; ring.style.top = y + 'px';
+  ring.classList.remove('go'); void ring.offsetWidth; ring.classList.add('go');
+  await sleep(160);
+  el.click();
+  await sleep(350);
+}
+async function set(el, value) {
+  await point(el);
+  el.focus(); el.value = value;
+  for (const t of ['input', 'change']) el.dispatchEvent(new game.contentWindow.Event(t, { bubbles: true }));
+  await sleep(450);
+}
+const pick = (i, v) => set($$('dialog[open] select')[i], v);
+async function decide(task, wrong) {
+  const ref = TEAM.reviews[task];
+  await click($$('dialog[open] input[type=radio]')[(Number(ref.correct) + (wrong ? 2 : 0)) % 3]);
+  await pick(task.endsWith('Plan') ? 0 : 2, ref.goal);
+}
+async function feedback() {
+  const s = $$('dialog[open] [role=status]').pop();
+  if (s) s.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  await sleep(900);
+}
+async function lines() {
+  while (shown($('#btn-next'))) {
+    const words = ($('#dialogue').textContent || '').split(/\s+/).length;
+    await sleep(Math.min(2000, 500 + words * 60));
+    $('#btn-next').click();
+    await sleep(120);
+  }
+}
+/* record.js plays the time between fast(n) and slow() n times faster. */
+function fast(n) { cuts.push([Date.now(), null, n]); ch.textContent = '\u25b6\u25b6 ' + n + '\u00d7'; }
+function slow() { const c = cuts[cuts.length - 1]; if (c && !c[1]) { c[1] = Date.now(); ch.textContent = ''; } }
+/* Walk the story until a dialog or the ending appears. */
+async function follow() {
+  await settle();
+  cap.textContent = 'The story moves on. This part is played fast.';
+  fast(12);
+  try { await walk(); } finally { slow(); cap.textContent = ''; }
+}
+async function walk() {
+  for (let i = 0; i < 35; i++) {
+    await sleep(550);
+    if (shown($('#ending'))) return;
+    if (shown($('#objective'))) {
+      await sleep(700);
+      await click('#btn-go');
+      await until(() => shown($('#dialogue')), 'arrival');
+    }
+    await until(() => shown($('#dialogue')), 'dialogue');
+    await lines();
+    await sleep(500);
+    const first = await until(() => shown($('.choice')) && $('.choice'), 'choice');
+    if ($('#dialogue').textContent.includes('only question left')) {
+      slow(); await say('ending'); await settle(); await sleep(3000);
+    }
+    await click(first);
+    if ($$('dialog[open]').length) return;
+  }
+  throw new Error('route did not reach a trial');
+}
+async function trial(param, value, expect, wet) {
+  await set($('#lab-n' + param), value);
+  if (wet) await click('label[for=lab-s1-1]');
+  await click('label[for=lab-e' + expect + ']');
+  await click('=Add this trial');
+}
+async function bench() {
+  await click('.run');
+  await until(() => shown($('.verdict button')), 'verdict');
+  $('.verdict').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+window.run = async function (durations, team) {
+  DUR = durations; TEAM = team;
+  cur.style.opacity = 0;
+  await title('The Borrowed Ring', 'A branching TMMi Level 2 journey · SENG 440 · Team G19', 'intro');
+  await uncard();
+  await say('who');
+  await settle();
+
+  await click('=Begin the journey');
+  await say('pre');
+  await sleep(1800);
+  await click('=Skip for free play');
+
+  await until(() => shown($('#dialogue')), 'opening');
+  await say('wake');
+  for (let i = 0; i < 3 && shown($('#btn-next')); i++) { await sleep(2100); await click('#btn-next'); }
+  await lines();
+  await sleep(500);
+  await click('.choice');
+  await until(() => shown($('#btn-go')), 'travel');
+  await say('walk');
+  await settle();
+
+  await click('#btn-menu');
+  await click('=K1–K3 field guide');
+  await say('guide');
+  const areas = $$('dialog[open] > details');
+  await click(areas[0].querySelector('summary'));
+  const goal = areas[0].querySelectorAll('summary')[1];
+  await click(goal);
+  goal.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  await sleep(800); await settle(); await sleep(1500);
+  await click(areas[0].querySelector('summary'));
+  await click(areas[5].querySelector('summary'));
+  await sleep(1800);
+  await click($$('dialog[open] button').pop());
+  await click('=Resume');
+
+  await title('The rope bridge', 'Plan the test, run it, then defend a decision with the evidence');
+  await uncard();
+  await follow();
+  await say('bridge');
+  await say('plan');
+  await decide('bridgePlan', true);
+  await pick(1, 'wet'); await pick(2, 'pair');
+  await click('=Open the bench');
+  await say('wrong');
+  await feedback(); await settle();
+  await decide('bridgePlan');
+  await say('right');
+  await settle();
+  await click('=Open the bench');
+  await sleep(800);
+  await trial(0, 300, 0);
+  await say('one');
+  $('.plan-note').scrollIntoView({ block: 'end', behavior: 'smooth' }); await sleep(800);
+  await point($('.run')); await settle();
+  await say('pair');
+  await trial(0, 300, 0, true);
+  await settle();
+  await bench();
+  await say('caught');
+  await sleep(1500); await settle();
+  await click('.verdict button');
+  await pick(0, '1'); await pick(1, 'record');
+  await decide('bridge');
+  await say('miscite');
+  await click('=Check decision');
+  await feedback(); await settle();
+  await pick(0, '2');
+  await click('=Check decision');
+  await say('cite');
+  await feedback(); await settle();
+  await click('=Continue the journey');
+
+  await title('The remedy', 'A rule with a limit');
+  await uncard();
+  await follow();
+  await say('remedy');
+  await say('limit');
+  await decide('remedyPlan');
+  await pick(1, 'drops'); await pick(2, 'spread');
+  await click('=Open the bench');
+  await sleep(800);
+  await settle(); await say('predict'); fast(2);
+  for (const [v, e] of [[5, 0], [6, 0], [7, 1]]) await trial(1, v, e);
+  await settle(); slow();
+  await bench();
+  await say('harmful');
+  await sleep(1500); await settle();
+  await click('.verdict button');
+  await pick(0, '2'); await pick(1, 'record');
+  await decide('remedy');
+  await say('rank');
+  await click('=Check decision');
+  await feedback(); await settle();
+  await click('=Continue the journey');
+
+  await title('The gate', 'What changes after an approval');
+  await uncard();
+  await follow();
+  await say('gate');
+  await say('inside');
+  await decide('gatePlan');
+  await pick(1, 'stones'); await pick(2, 'spread');
+  await click('=Open the bench');
+  await sleep(800);
+  await settle(); fast(2);
+  for (const v of [20, 40, 60]) await trial(0, v, 0);
+  slow();
+  await bench();
+  await say('drop');
+  await sleep(1500); await settle();
+  await click('.verdict button');
+  await pick(0, '2'); await pick(1, 'record');
+  await decide('gate');
+  await say('version');
+  await click('=Check decision');
+  await feedback(); await settle();
+  await click('=Continue the journey');
+
+  await title('Consequences and learning', 'The ending, the second round of questions and the record');
+  await uncard();
+  await follow();
+  await sleep(600); await say('result'); await settle();
+  await click('=After the journey');
+  await say('post');
+  await sleep(1200);
+  for (const t of $$('dialog[open] textarea')) t.value = 'Demo only, no participant response', t.dispatchEvent(new game.contentWindow.Event('input', { bubbles: true }));
+  await click('=Compare answers');
+  await say('record');
+  await sleep(1800);
+  const dl = $$('dialog[open] button').find(b => b.textContent.includes('Download record'));
+  await point(dl);
+  await sleep(2500);
+  await title('The Borrowed Ring', 'tkemre.github.io/borrowed-ring-440', 'end');
+  await sleep(1200);
+  return { log, cuts };
+};
+
+window.ready = new Promise(res => { game.onload = () => res(); game.src = 'index.html'; });
+game.contentWindow && 0;
+</script>

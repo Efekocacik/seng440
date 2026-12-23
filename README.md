@@ -4,7 +4,7 @@ A branching journey game for SENG 440 (TMMi v2.0 learning material). You wake be
 
 Team: Kerim Efe Kocacik, Emre Tek (co-group CO10, team G19).
 
-[Play online](https://tkemre.github.io/borrowed-ring-440/) · [Watch the narrated demo](https://tkemre.github.io/borrowed-ring-440/demo/)
+[Play online](https://tkemre.github.io/borrowed-ring-440/) · [Watch the narrated demo (MP4)](demo/CO10_G19_DemoVideo.mp4?raw=true)
 
 ## Play
 
@@ -36,6 +36,7 @@ The strict check for the submission build. It stops with an error while team con
 | `src/art.js`, `src/world.js`, `src/styles.css`, `src/template.html` | Artwork, world renderer and interface |
 | `src/game.js`, `src/testlab.js`, `src/study.js` | Game flow, the test bench and the study tools |
 | `build.js` | Builds `index.html` |
+| `demo/` | Demo video, its captions and the script that records it (`node demo/record.js .`, needs Chrome, ffmpeg and macOS) |
 | `docs/` | User guide, learning design sheet and design file (include facilitator answers) |
 
 ## Learning and evaluation
