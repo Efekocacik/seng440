@@ -1,10 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>Demo stage</title>
 <style>
 html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#06100f;font-family:"Iowan Old Style",Palatino,Georgia,serif;color:#f4eedc}
-iframe{position:absolute;left:0;top:0;width:1506px;height:744px;border:0;transform:scale(.85);transform-origin:0 0}
-#bar{position:absolute;left:0;bottom:0;width:1280px;height:88px;display:flex;align-items:center;gap:24px;z-index:10;padding:0 32px;box-sizing:border-box;background:#091a1b;border-top:2px solid #8d7442}
-#ch{font:700 12px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:#62c0ad;width:150px;flex:none}
-#cap{font-size:24px;line-height:1.3}
+iframe{position:absolute;left:0;top:0;width:1506px;height:848px;border:0;transform:scale(.85);transform-origin:0 0}
 #card{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#06100f;text-align:center;opacity:0;pointer-events:none;transition:opacity .45s}
 #card.on{opacity:1}
 #card h1{margin:0;font-size:64px;font-weight:600;color:#e3bd6a}
@@ -15,69 +12,39 @@ iframe{position:absolute;left:0;top:0;width:1506px;height:744px;border:0;transfo
 @keyframes r{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.5)}}
 </style>
 <iframe id="game"></iframe>
-<div id="bar"><div id="ch"></div><div id="cap"></div></div>
 <div id="ring"></div>
 <svg id="cur" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#fff" stroke="#000" stroke-width="1.6"/></svg>
 <div id="card" class="on"><h1>The Borrowed Ring</h1><p>A branching TMMi Level 2 journey · SENG 440 · Team G19</p></div>
 <script>
 'use strict';
-const CAPTIONS = {
-  intro: "The Borrowed Ring is a TMMi Level 2 journey, made by team G19.",
-  who: "It is for software engineering students who know basic testing, playing alone for 30 to 45 minutes.",
-  pre: "Each journey starts and ends with the same eight short questions. For this demo we skip to free play.",
-  wake: "You wake beside a pond with no memory. Your choices change what people say and which paths stay open.",
-  walk: "Follow the marker to travel. The arrow keys move you, and Enter advances the story.",
-  guide: "The field guide lists Level 2 in three units, with goals, practices and source pages.",
-  bridge: "The bridge keeper claims the rope bridge holds up to 300 kilograms, wet or dry.",
-  plan: "Before any trial you decide what to test, and which TMMi goal supports that decision.",
-  wrong: "We choose more dry runs. The feedback explains the gap: the wet condition stays untested.",
-  right: "Now we compare wet and dry ropes at the same load, under area 2.5, Test Environment.",
-  one: "One trial is not a controlled comparison, so the bench will not run yet.",
-  pair: "The load stays at 300 kilograms. Only the rope condition changes.",
-  caught: "The dry trial passes. The wet trial breaks the promise. A flaw is caught.",
-  miscite: "We cite the dry row by mistake. The feedback asks us to look again.",
-  cite: "The wet row supports the report. The risk is updated with this evidence.",
-  remedy: "The healer says her draught is safe from 2 to 6 drops.",
-  limit: "We sample around the upper limit: 5, 6 and 7 drops.",
-  predict: "Before the run, we write down the result the rule predicts for each dose.",
-  harmful: "At six drops the draught is harmful, at a value the rule calls safe.",
-  rank: "Next, rank the risks by likelihood and harm. A faded seal can wait.",
-  gate: "The merchant says the gate stays up with any weight from 20 to 60 stones.",
-  inside: "One tooth was recut, so we test both limits and a value inside the range.",
-  drop: "Both limits hold, but the gate drops in the middle.",
-  version: "The old approval does not cover the changed part. It needs fresh evidence.",
-  ending: "What you caught and what you missed decide which endings are open.",
-  result: "All three flaws were caught. This is one of six possible endings.",
-  post: "After the journey you answer the same eight questions and compare your reasoning.",
-  record: "The learning record keeps every decision. You can download it and choose whether to share it.",
-  end: "Play it in the browser. Nothing to install."
+const HOLD = {
+  intro: 4, who: 2.5, pre: 4, wake: 2, walk: 1.5, guide: 2, bridge: 4, plan: 2, wrong: 6, right: 3,
+  one: 4, pair: 2, caught: 5, miscite: 7, cite: 6, remedy: 4, limit: 2, predict: .5, harmful: 5, rank: 7,
+  gate: 4, inside: 2, drop: 5, version: 7, ending: 4, result: 4, post: 3, record: 4, end: 2.5
 };
 const Z = .85;
 const $ = s => game.contentDocument.querySelector(s);
 const $$ = s => [...game.contentDocument.querySelectorAll(s)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const shown = e => !!e && e.getClientRects().length > 0 && game.contentWindow.getComputedStyle(e).visibility !== 'hidden';
-const log = [], cuts = [];
-let DUR = {}, TEAM, busyUntil = 0;
+const cuts = [];
+let TEAM, busyUntil = 0;
 
 async function until(fn, what) {
   for (let i = 0; i < 900; i++) { const v = fn(); if (v) return v; await sleep(100); }
   throw new Error('timed out: ' + what);
 }
 const settle = () => sleep(Math.max(0, busyUntil - Date.now()));
+/* Let the previous screen finish its pause, then start the pause for this one. */
 async function say(key) {
   await settle();
-  cap.textContent = CAPTIONS[key];
-  // narration starts when the caption has been painted, not when it was set
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-  log.push({ key, at: Date.now() });
-  busyUntil = Date.now() + DUR[key] * 1000 + 500;
+  busyUntil = Date.now() + HOLD[key] * 1000;
 }
 async function title(h, p, key, ms) {
   await settle();
   card.querySelector('h1').textContent = h;
   card.querySelector('p').textContent = p;
-  card.classList.add('on'); cur.style.opacity = 0; cap.textContent = '';
+  card.classList.add('on'); cur.style.opacity = 0;
   await sleep(500);
   if (key) { await say(key); await settle(); } else await sleep(ms || 1500);
 }
@@ -129,14 +96,13 @@ async function lines() {
   }
 }
 /* record.js plays the time between fast(n) and slow() n times faster. */
-function fast(n) { cuts.push([Date.now(), null, n]); ch.textContent = '\u25b6\u25b6 ' + n + '\u00d7'; }
-function slow() { const c = cuts[cuts.length - 1]; if (c && !c[1]) { c[1] = Date.now(); ch.textContent = ''; } }
+function fast(n) { cuts.push([Date.now(), null, n]); }
+function slow() { const c = cuts[cuts.length - 1]; if (c && !c[1]) c[1] = Date.now(); }
 /* Walk the story until a dialog or the ending appears. */
 async function follow() {
   await settle();
-  cap.textContent = 'The story moves on. This part is played fast.';
   fast(12);
-  try { await walk(); } finally { slow(); cap.textContent = ''; }
+  try { await walk(); } finally { slow(); }
 }
 async function walk() {
   for (let i = 0; i < 35; i++) {
@@ -171,8 +137,8 @@ async function bench() {
   $('.verdict').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
-window.run = async function (durations, team) {
-  DUR = durations; TEAM = team;
+window.run = async function (team) {
+  TEAM = team;
   cur.style.opacity = 0;
   await title('The Borrowed Ring', 'A branching TMMi Level 2 journey · SENG 440 · Team G19', 'intro');
   await uncard();
@@ -308,7 +274,7 @@ window.run = async function (durations, team) {
   await sleep(2500);
   await title('The Borrowed Ring', 'tkemre.github.io/borrowed-ring-440', 'end');
   await sleep(1200);
-  return { log, cuts };
+  return cuts;
 };
 
 window.ready = new Promise(res => { game.onload = () => res(); game.src = 'index.html'; });

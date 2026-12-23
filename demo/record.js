@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// node record.js <game-folder>   ->  CO10_G19_DemoVideo.mp4 (narrated) and CO10_G19_DemoVideo_sessiz.mp4
-// Needs Chrome, ffmpeg, python3 and macOS `say`. No packages.
+// node record.js <game-folder>   ->  CO10_G19_DemoVideo.mp4 (no sound, no captions)
+// Needs Chrome, ffmpeg and python3. No packages.
 const { spawn, execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path'), os = require('os');
 const game = path.resolve(process.argv[2] || '.');
@@ -46,17 +46,9 @@ process.on('exit', () => kids.forEach(k => k.kill()));
   await sleep(1500);
   await evaluate('ready.then(()=>1)');
 
-  const captions = await evaluate('CAPTIONS');
-  const durations = {}, voice = {};
-  for (const [key, text] of Object.entries(captions)) {
-    voice[key] = path.join(work, key + '.aiff');
-    execFileSync('say', ['-v', 'Samantha', '-r', '172', '-o', voice[key], text.replace(/TMMi/g, 'T M M I').replace(/G19/g, 'G nineteen')]);
-    durations[key] = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', voice[key]]));
-  }
-
   await send('Page.startScreencast', { format: 'jpeg', quality: 93, maxWidth: 1920, maxHeight: 1080 });
-  let log, cuts;
-  try { ({ log, cuts } = await evaluate(`run(${JSON.stringify(durations)}, ${JSON.stringify(team)})`)); }
+  let cuts;
+  try { cuts = await evaluate(`run(${JSON.stringify(team)})`); }
   catch (e) {
     const s = await send('Page.captureScreenshot', { format: 'jpeg' });
     fs.writeFileSync(path.join(__dirname, 'failed.jpg'), Buffer.from(s.data, 'base64'));
@@ -68,30 +60,20 @@ process.on('exit', () => kids.forEach(k => k.kill()));
 
   // real time (s) -> video time (s): each fast window [from ms, to ms, n] shrinks to 1/n
   const clock = t => t - shots[0].t - cuts.reduce((gone, [from, to, n]) => gone + Math.max(0, Math.min(t, to / 1000) - from / 1000) * (1 - 1 / n), 0);
-  // one numbered file per output frame, so the picture cannot drift away from the narration
+  // one numbered file per output frame, so timing stays exact where frames are squeezed
   const FPS = 30, seq = path.join(work, 'seq'); fs.mkdirSync(seq);
   const starts = shots.map(s => clock(s.t));
   for (let k = 0, i = 0; k < Math.round(clock(end) * FPS); k++) {
     while (i + 1 < shots.length && starts[i + 1] <= k / FPS) i++;
     fs.symlinkSync(shots[i].file, path.join(seq, String(k).padStart(6, '0') + '.jpg'));
   }
-  const silent = path.join(__dirname, 'CO10_G19_DemoVideo_sessiz.mp4');
   const out = path.join(__dirname, 'CO10_G19_DemoVideo.mp4');
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(seq, '%06d.jpg'),
-    '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '2200k', '-bufsize', '6M', '-movflags', '+faststart', silent]);
-  const times = log.map(l => ({ ...l, ms: Math.max(0, Math.round(clock(l.at / 1000) * 1000)) }));
-  const mix = times.map((l, i) => `[${i + 1}:a]adelay=${l.ms}:all=1[a${i}]`).join(';') + ';' + times.map((_, i) => `[a${i}]`).join('') +
-    `amix=inputs=${times.length}:normalize=0,loudnorm=I=-16:TP=-1.5,aresample=48000,apad[a]`;
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', silent, ...times.flatMap(l => ['-i', voice[l.key]]),
-    '-filter_complex', mix, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out]);
-  fs.writeFileSync(path.join(__dirname, 'captions.srt'), times.map((l, i) => {
-    const stamp = ms => new Date(ms).toISOString().slice(11, 23).replace('.', ',');
-    return `${i + 1}\n${stamp(l.ms)} --> ${stamp(l.ms + Math.round(durations[l.key] * 1000) + 400)}\n${captions[l.key]}\n`;
-  }).join('\n'));
+    '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '2200k', '-bufsize', '6M', '-movflags', '+faststart', out]);
   const length = clock(end), size = fs.statSync(out).size;
   if (length > 300 || size > 99e6) { console.error('TOO BIG', length, size); process.exit(1); }
   console.log('seconds', Math.round(length), 'MB', (size / 1e6).toFixed(1));
-  console.log('frames', shots.length, 'captions', times.length, '->', out);
+  console.log('frames', shots.length, '->', out);
   fs.rmSync(work, { recursive: true, force: true });
   process.exit(0);
 })().catch(e => { console.error(e.message); process.exit(1); });
